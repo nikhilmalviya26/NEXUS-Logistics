@@ -1,0 +1,546 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Predictions — NEXUS Logistics</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1E3A8A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EFF4FF',
+        'on-primary-container': '#1E3A8A',
+        'secondary': '#2563EB',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#DBEAFE',
+        'on-secondary-container': '#1E40AF',
+        'background': '#FFFFFF',
+        'on-background': '#0F172A',
+        'surface': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F8FAFC',
+        'surface-container': '#F1F5F9',
+        'surface-container-high': '#E2E8F0',
+        'on-surface': '#0F172A',
+        'on-surface-variant': '#475569',
+        'outline': '#64748B',
+        'outline-variant': '#E2E8F0',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#166534',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#92400E',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#991B1B',
+        'info': '#1D4ED8',
+        'on-info': '#FFFFFF',
+        'info-container': '#DBEAFE',
+        'on-info-container': '#1E40AF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+
+      const riskBtns = document.querySelectorAll('[data-risk-filter]');
+      const rows = document.querySelectorAll('tbody tr[data-risk]');
+
+      riskBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const level = btn.getAttribute('data-risk-filter');
+          riskBtns.forEach((b) => {
+            const selected = b === btn;
+            b.setAttribute('aria-pressed', selected ? 'true' : 'false');
+            b.className = selected
+              ? 'px-3 py-1.5 rounded bg-primary text-on-primary font-label text-label-sm transition-colors duration-state-change'
+              : 'px-3 py-1.5 rounded bg-surface text-on-surface-variant border border-outline-variant hover:bg-surface-container-low font-label text-label-sm transition-colors duration-state-change';
+          });
+          rows.forEach((row) => {
+            const rowRisk = row.getAttribute('data-risk');
+            row.classList.toggle('hidden', level !== 'All' && rowRisk !== level);
+          });
+        });
+      });
+    });
+  </script>
+  <script src="../frontend-integration/api-client.js"></script>
+  <script src="../frontend-integration/ui.js"></script>
+  <script src="../frontend-integration/app-shell.js"></script>
+</head>
+<body class="bg-surface-container-low text-on-surface font-body min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Persistent Horizontal Top Navigation Bar (Shell Parity) -->
+    <header class="bg-surface border-b border-outline-variant sticky top-0 z-30">
+      <div class="max-w-[1440px] mx-auto px-gutter-lg h-16 flex items-center justify-between gap-4">
+        <!-- Brand Logo -->
+        <div class="flex items-center gap-3 shrink-0">
+          <div class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center">
+            <i data-lucide="truck" class="w-5 h-5"></i>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-sm text-primary tracking-tight leading-none">NEXUS</span>
+            <span class="font-label text-label-sm text-on-surface-variant leading-tight">Logistics</span>
+          </div>
+        </div>
+
+        <!-- Primary Horizontal Nav Links -->
+        <nav aria-label="Primary Navigation" class="flex items-center gap-1 overflow-x-auto">
+          <a href="../nexus_logistics_dashboard_desktop/code.html" class="px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-sm whitespace-nowrap transition-colors duration-state-change">
+            Dashboard
+          </a>
+          <a href="../nexus_logistics_parcel_management_desktop/code.html" class="px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-sm whitespace-nowrap transition-colors duration-state-change">
+            Parcels
+          </a>
+          <a href="../nexus_logistics_riders_management_desktop/code.html" class="px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-sm whitespace-nowrap transition-colors duration-state-change">
+            Riders
+          </a>
+          <a href="../nexus_logistics_routes_optimization_desktop/code.html" class="px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-sm whitespace-nowrap transition-colors duration-state-change">
+            Routes
+          </a>
+          <a href="../nexus_logistics_disruptions_management_desktop/code.html" class="inline-flex items-center gap-1.5 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-sm whitespace-nowrap transition-colors duration-state-change">
+            <span>Disruptions</span>
+            <span id="nx-disruption-badge" style="display:none" class="inline-flex items-center justify-center min-w-4 h-4 px-1.5 rounded-full bg-error text-on-error font-label text-label-sm tabular-nums">0</span>
+          </a>
+          <a href="../nexus_logistics_ai_predictions_desktop/code.html" aria-current="page" class="px-3 py-2 rounded bg-primary-container text-primary font-label text-label-sm whitespace-nowrap">
+            AI Predictions
+          </a>
+          <a href="../nexus_logistics_analytics_management_desktop/code.html" class="px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-sm whitespace-nowrap transition-colors duration-state-change">
+            Analytics
+          </a>
+        </nav>
+
+        <!-- Right Global Controls: Location Selector, Notifications, Admin Profile -->
+        <div class="flex items-center gap-3 shrink-0">
+          <button type="button" class="inline-flex items-center gap-2 px-3 py-1.5 rounded bg-surface-container-low border border-outline-variant text-on-surface hover:border-secondary transition-colors duration-state-change">
+            <i data-lucide="map-pin" class="w-4 h-4 text-secondary"></i>
+            <span class="font-label text-label-sm">Bhopal, MP</span>
+            <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-on-surface-variant"></i>
+          </button>
+
+          <button id="nx-notif-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-9 h-9 rounded bg-surface text-on-surface-variant border border-outline-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change">
+            <i data-lucide="bell" class="w-4 h-4"></i>
+            <span id="nx-notif-dot" style="display:none" class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-error"></span>
+          </button>
+
+          <div id="nx-user-box" class="flex items-center gap-2.5 pl-2 border-l border-outline-variant">
+            <div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-sm" id="nx-user-avatar">·</div>
+            <div class="hidden xl:flex flex-col">
+              <span class="font-label text-label-sm text-on-surface leading-none" id="nx-user-name">Account</span>
+              <span class="font-body text-label-sm text-on-surface-variant leading-tight" id="nx-user-role"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-[1440px] w-full mx-auto px-gutter-lg py-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- Page Header + Actual vs Predicted Legend -->
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h1 class="font-headline text-headline-lg text-on-surface">AI Risk Predictions &amp; Forecasts</h1>
+          <p class="font-body text-body-sm text-on-surface-variant mt-0.5">
+            Delay &amp; failed-delivery risk scoring for active Bhopal dispatches • Predicted values are marked separately from actuals
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+          <!-- Explicit Actual vs Predicted Legend -->
+          <div class="inline-flex items-center gap-3 px-3 py-1.5 rounded bg-surface border border-outline-variant">
+            <span class="inline-flex items-center gap-1.5 font-label text-label-sm text-on-surface">
+              <span class="w-2 h-2 rounded-full bg-on-surface"></span>
+              Actual Data
+            </span>
+            <span class="text-outline-variant">|</span>
+            <span class="inline-flex items-center gap-1.5 font-label text-label-sm text-secondary">
+              <span class="w-2 h-2 rounded-full bg-secondary"></span>
+              Predicted Forecast
+            </span>
+          </div>
+
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-surface text-on-surface border border-outline-variant hover:bg-surface-container-low transition-colors duration-state-change">
+            <i data-lucide="refresh-cw" class="w-4 h-4 text-on-surface-variant"></i>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Refresh Model</span>
+          </button>
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-secondary text-on-secondary hover:bg-primary transition-colors duration-state-change">
+            <i data-lucide="shield-check" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Apply Preventive Actions</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 4 Prediction vs Actual Summary Cards -->
+      <section aria-label="Prediction Summary" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+        <article class="bg-surface border border-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col justify-between gap-2">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-sm text-on-surface-variant">Delivery Delay Risk</span>
+            <span class="px-2 py-0.5 rounded bg-primary-container text-primary font-label text-label-sm">Predicted</span>
+          </div>
+          <div>
+            <p class="font-headline text-headline-lg text-on-surface tabular-nums">18 parcels</p>
+            <p class="font-body text-label-sm text-on-surface-variant mt-1">
+              Actual delayed so far: <strong class="text-on-surface tabular-nums">6 parcels</strong>
+            </p>
+          </div>
+        </article>
+
+        <article class="bg-surface border border-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col justify-between gap-2">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-sm text-on-surface-variant">Failed Delivery / RTO Risk</span>
+            <span class="px-2 py-0.5 rounded bg-primary-container text-primary font-label text-label-sm">Predicted</span>
+          </div>
+          <div>
+            <p class="font-headline text-headline-lg text-error tabular-nums">4.8%</p>
+            <p class="font-body text-label-sm text-on-surface-variant mt-1">
+              Actual RTO rate today: <strong class="text-on-surface tabular-nums">4.3%</strong>
+            </p>
+          </div>
+        </article>
+
+        <article class="bg-surface border border-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col justify-between gap-2">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-sm text-on-surface-variant">Avg Delay Forecast</span>
+            <span class="px-2 py-0.5 rounded bg-warning-container text-on-warning-container font-label text-label-sm">Predicted</span>
+          </div>
+          <div>
+            <p class="font-headline text-headline-lg text-warning tabular-nums">+19 mins</p>
+            <p class="font-body text-label-sm text-on-surface-variant mt-1">
+              Actual avg delay: <strong class="text-on-surface tabular-nums">+11 mins</strong>
+            </p>
+          </div>
+        </article>
+
+        <article class="bg-surface border border-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col justify-between gap-2">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-sm text-on-surface-variant">Model Confidence</span>
+            <span class="px-2 py-0.5 rounded bg-success-container text-on-success-container font-label text-label-sm">Validated</span>
+          </div>
+          <div>
+            <p class="font-headline text-headline-lg text-on-surface tabular-nums">91.4%</p>
+            <p class="font-body text-label-sm text-on-surface-variant mt-1">
+              Based on 30-day Bhopal history
+            </p>
+          </div>
+        </article>
+      </section>
+
+      <!-- Risk Level Filter Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter predictions by risk level">
+          <button type="button" data-risk-filter="All" aria-pressed="true" class="px-3 py-1.5 rounded bg-primary text-on-primary font-label text-label-sm transition-colors duration-state-change">
+            All Risks (6)
+          </button>
+          <button type="button" data-risk-filter="High" aria-pressed="false" class="px-3 py-1.5 rounded bg-surface text-on-surface-variant border border-outline-variant hover:bg-surface-container-low font-label text-label-sm transition-colors duration-state-change">
+            High Risk (2)
+          </button>
+          <button type="button" data-risk-filter="Medium" aria-pressed="false" class="px-3 py-1.5 rounded bg-surface text-on-surface-variant border border-outline-variant hover:bg-surface-container-low font-label text-label-sm transition-colors duration-state-change">
+            Medium Risk (2)
+          </button>
+          <button type="button" data-risk-filter="Low" aria-pressed="false" class="px-3 py-1.5 rounded bg-surface text-on-surface-variant border border-outline-variant hover:bg-surface-container-low font-label text-label-sm transition-colors duration-state-change">
+            Low Risk (2)
+          </button>
+        </div>
+        <span class="font-body text-body-sm text-on-surface-variant">Last scored: 2:05 PM IST</span>
+      </div>
+
+      <!-- Main Split: Prediction Table (8 cols) + Rider Workload Insights (4 cols) -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+        <!-- Left: Parcel Delay & Failed Delivery Risk Predictions -->
+        <div class="lg:col-span-8 bg-surface border border-outline-variant rounded-md shadow-sm overflow-hidden">
+          <header class="px-4 py-3.5 border-b border-outline-variant flex items-center justify-between">
+            <div>
+              <h2 class="font-headline text-headline-md text-on-surface">Parcel Risk Predictions</h2>
+              <p class="font-body text-body-sm text-on-surface-variant">Comparing scheduled ETA (Actual) vs ML-predicted arrival &amp; failure probability</p>
+            </div>
+          </header>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-container-low border-b border-outline-variant">
+                <tr>
+                  <th scope="col" class="px-4 py-3 font-label text-label-sm text-on-surface-variant">Parcel &amp; Zone</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-sm text-on-surface-variant">Risk Type</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-sm text-on-surface-variant">Actual vs Predicted</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-sm text-on-surface-variant">Risk Level</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-sm text-on-surface-variant">Confidence</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-sm text-on-surface-variant text-right">Preventive Action</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-variant">
+                <!-- Row 1: High -->
+                <tr data-risk="High" class="hover:bg-surface-container-low transition-colors duration-state-change">
+                  <td class="px-4 py-3.5">
+                    <div class="font-mono text-mono-sm text-primary">NX-BPL-88451</div>
+                    <div class="font-body text-body-sm text-on-surface-variant">Kolar Road • Rohit Sharma</div>
+                  </td>
+                  <td class="px-4 py-3.5">
+                    <span class="font-body text-body-sm text-on-surface">Delivery Delay</span>
+                  </td>
+                  <td class="px-4 py-3.5">
+                    <div class="font-body text-body-sm text-on-surface tabular-nums">Actual ETA: 03:10 PM</div>
+                    <div class="font-label text-label-sm text-error tabular-nums">Predicted: 03:42 PM (+32m)</div>
+                  </td>
+                  <td class="px-4 py-3.5">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-error-container text-on-error-container font-label text-label-sm">High</span>
+                  </td>
+                  <td class="px-4 py-3.5">
+                    <span class="font-label text-label-sm text-on-surface tabular-nums">94%</span>
+                  </td>
+                  <td class="px-4 py-3.5 text-right">
+                    <button type="button" class="px-3 py-1.5 rounded bg-secondary text-on-secondary hover:bg-primary font-label text-label-sm whitespace-nowrap transition-colors duration-state-change">
+                      Reassign
+                    </button>
+                  </td>
+                </tr>
+
+                <!-- Row 2: High -->
+                <tr data-risk="High" class="hover:bg-surface-container-low transition-colors duration-state-change">
+                  <td class="px-4 py-3.5">
+                    <div class="font-mono text-mono-sm text-primary">NX-BPL-88439</div>
+                    <div class="font-body text-body-sm text-on-surface-variant">Govindpura • Suresh Meena</div>
+                  </td>
+                  <td class="px-4 py-3.5">
+                    <span class="font-body text-body-sm text-on-surface">Failed Delivery</span>
+                  </td>
+                  <td class="px-4 py-3.5">
+                    <div class="font-body text-body-sm text-on-surface tabular-nums">Actual Attempts: 1</div>
+                    <div class="font-label text-label-sm text-error tabular-nums">Predicted RTO: 78% prob.</div>
+                  </td>
+                  <td class="px-4 py-3.5">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-error-container text-on-error-container font-label text-label-sm">High</span>
+                  </td>
+                  <td class="px-4 py-3.5">
+                    <span class="font-label text-label-sm text-on-surface tabular-nums">91%</span>
+                  </td>
+                  <td class="px-4 py-3.5 text-right">
+                    <button type="button" class="px-3 py-1.5 rounded border border-outline-variant bg-surface hover:bg-surface-container-low font-label text-label-sm text-primary whitespace-nowrap">
+                      Pre-Call SMS
+                    </button>
+                  </td>
+                </tr>
+
+                <!-- Row 3: Medium -->
+                <tr data-risk="Medium" class="hover:bg-surface-container-low transition-colors duration-state-change">
+                  <td class="px-4 py-3.5">
+                    <div class="font-mono text-mono-sm text-primary">NX-BPL-88412</div>
+                    <div class="font-body text-body-sm text-on-surface-variant">MP Nagar • Vikram Singh</div>
+                  </td>
+                  <td class="px-4 py-3.5">
+                    <span class="font-body text-body-sm text-on-surface">Delivery Delay</span>
+                  </td>
+                  <td class="px-4 py-3.5">
+                    <div class="font-body text-body-sm text-on-surface tabular-nums">Actual ETA: 02:15 PM</div>
+                    <div class="font-label text-label-sm text-warning tabular-nums">Predicted: 02:33 PM (+18m)</div>
+                  </td>
+                  <td class="px-4 py-3.5">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Medium</span>
+                  </td>
+                  <td class="px-4 py-3.5">
+                    <span class="font-label text-label-sm text-on-surface tabular-nums">88%</span>
+                  </td>
+                  <td class="px-4 py-3.5 text-right">
+                    <button type="button" class="px-3 py-1.5 rounded border border-outline-variant bg-surface hover:bg-surface-container-low font-label text-label-sm text-primary whitespace-nowrap">
+                      Detour Route
+                    </button>
+                  </td>
+                </tr>
+
+                <!-- Row 4: Medium -->
+                <tr data-risk="Medium" class="hover:bg-surface-container-low transition-colors duration-state-change">
+                  <td class="px-4 py-3.5">
+                    <div class="font-mono text-mono-sm text-primary">NX-BPL-88468</div>
+                    <div class="font-body text-body-sm text-on-surface-variant">Bairagarh • Unassigned</div>
+                  </td>
+                  <td class="px-4 py-3.5">
+                    <span class="font-body text-body-sm text-on-surface">Failed Delivery</span>
+                  </td>
+                  <td class="px-4 py-3.5">
+                    <div class="font-body text-body-sm text-on-surface tabular-nums">Actual Status: Pending</div>
+                    <div class="font-label text-label-sm text-warning tabular-nums">Predicted: 52% late-cutoff</div>
+                  </td>
+                  <td class="px-4 py-3.5">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Medium</span>
+                  </td>
+                  <td class="px-4 py-3.5">
+                    <span class="font-label text-label-sm text-on-surface tabular-nums">86%</span>
+                  </td>
+                  <td class="px-4 py-3.5 text-right">
+                    <button type="button" class="px-3 py-1.5 rounded border border-outline-variant bg-surface hover:bg-surface-container-low font-label text-label-sm text-primary whitespace-nowrap">
+                      Assign Rider
+                    </button>
+                  </td>
+                </tr>
+
+                <!-- Row 5: Low -->
+                <tr data-risk="Low" class="hover:bg-surface-container-low transition-colors duration-state-change">
+                  <td class="px-4 py-3.5">
+                    <div class="font-mono text-mono-sm text-primary">NX-BPL-88427</div>
+                    <div class="font-body text-body-sm text-on-surface-variant">Shahpura • Amit Verma</div>
+                  </td>
+                  <td class="px-4 py-3.5">
+                    <span class="font-body text-body-sm text-on-surface">Delivery Delay</span>
+                  </td>
+                  <td class="px-4 py-3.5">
+                    <div class="font-body text-body-sm text-on-surface tabular-nums">Actual ETA: 02:45 PM</div>
+                    <div class="font-label text-label-sm text-success tabular-nums">Predicted: 02:48 PM (+3m)</div>
+                  </td>
+                  <td class="px-4 py-3.5">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Low</span>
+                  </td>
+                  <td class="px-4 py-3.5">
+                    <span class="font-label text-label-sm text-on-surface tabular-nums">95%</span>
+                  </td>
+                  <td class="px-4 py-3.5 text-right">
+                    <span class="font-label text-label-sm text-on-surface-variant">On Track</span>
+                  </td>
+                </tr>
+
+                <!-- Row 6: Low -->
+                <tr data-risk="Low" class="hover:bg-surface-container-low transition-colors duration-state-change">
+                  <td class="px-4 py-3.5">
+                    <div class="font-mono text-mono-sm text-primary">NX-BPL-88433</div>
+                    <div class="font-body text-body-sm text-on-surface-variant">Arera Colony • Amit Verma</div>
+                  </td>
+                  <td class="px-4 py-3.5">
+                    <span class="font-body text-body-sm text-on-surface">Failed Delivery</span>
+                  </td>
+                  <td class="px-4 py-3.5">
+                    <div class="font-body text-body-sm text-on-surface tabular-nums">Actual COD: Verified</div>
+                    <div class="font-label text-label-sm text-success tabular-nums">Predicted RTO: 6% prob.</div>
+                  </td>
+                  <td class="px-4 py-3.5">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Low</span>
+                  </td>
+                  <td class="px-4 py-3.5">
+                    <span class="font-label text-label-sm text-on-surface tabular-nums">93%</span>
+                  </td>
+                  <td class="px-4 py-3.5 text-right">
+                    <span class="font-label text-label-sm text-on-surface-variant">No Action</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Right: Rider Workload Insights -->
+        <aside class="lg:col-span-4 flex flex-col gap-gutter-md">
+          <article class="bg-surface border border-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col gap-4">
+            <header class="flex items-center justify-between">
+              <div>
+                <h2 class="font-headline text-headline-md text-on-surface">Rider Workload Insights</h2>
+                <p class="font-body text-body-sm text-on-surface-variant">Predicted end-of-shift load vs current</p>
+              </div>
+              <i data-lucide="activity" class="w-5 h-5 text-secondary"></i>
+            </header>
+
+            <div class="flex flex-col gap-3">
+              <div class="p-3 rounded bg-surface-container-low border border-outline-variant flex flex-col gap-1.5">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-sm text-on-surface">Rohit Sharma (Kolar Rd)</span>
+                  <span class="px-2 py-0.5 rounded-full bg-error-container text-on-error-container font-label text-label-sm">Overloaded</span>
+                </div>
+                <p class="font-body text-body-sm text-on-surface-variant">
+                  Actual: <strong class="text-on-surface">91%</strong> • Predicted 5 PM: <strong class="text-error">104%</strong>
+                </p>
+                <p class="font-body text-body-sm text-secondary">Action: Offload 6 Shahpura stops to Amit Verma</p>
+              </div>
+
+              <div class="p-3 rounded bg-surface-container-low border border-outline-variant flex flex-col gap-1.5">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-sm text-on-surface">Vikram Singh (MP Nagar)</span>
+                  <span class="px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Moderate</span>
+                </div>
+                <p class="font-body text-body-sm text-on-surface-variant">
+                  Actual: <strong class="text-on-surface">84%</strong> • Predicted 5 PM: <strong class="text-warning">89%</strong>
+                </p>
+                <p class="font-body text-body-sm text-secondary">Action: Detour Habibganj Crossing congestion</p>
+              </div>
+
+              <div class="p-3 rounded bg-surface-container-low border border-outline-variant flex flex-col gap-1.5">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-sm text-on-surface">Amit Verma (Arera Colony)</span>
+                  <span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Balanced</span>
+                </div>
+                <p class="font-body text-body-sm text-on-surface-variant">
+                  Actual: <strong class="text-on-surface">69%</strong> • Predicted 5 PM: <strong class="text-success">72%</strong>
+                </p>
+                <p class="font-body text-body-sm text-on-surface-variant">Has capacity for +8 additional parcels</p>
+              </div>
+            </div>
+          </article>
+        </aside>
+
+      </section>
+
+    </main>
+  </div>
+
+
+  <script src="../frontend-integration/page-demo.js"></script>
+</body></html>

@@ -1,0 +1,332 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Disruptions Management — NEXUS Logistics</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1E3A8A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EFF4FF',
+        'on-primary-container': '#1E3A8A',
+        'secondary': '#2563EB',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#DBEAFE',
+        'on-secondary-container': '#1E40AF',
+        'background': '#FFFFFF',
+        'on-background': '#0F172A',
+        'surface': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F8FAFC',
+        'surface-container': '#F1F5F9',
+        'surface-container-high': '#E2E8F0',
+        'on-surface': '#0F172A',
+        'on-surface-variant': '#475569',
+        'outline': '#64748B',
+        'outline-variant': '#E2E8F0',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#166534',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#92400E',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#991B1B',
+        'info': '#1D4ED8',
+        'on-info': '#FFFFFF',
+        'info-container': '#DBEAFE',
+        'on-info-container': '#1E40AF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="../frontend-integration/api-client.js"></script>
+  <script src="../frontend-integration/ui.js"></script>
+  <script src="../frontend-integration/app-shell.js"></script>
+</head>
+<body class="bg-surface-container-low text-on-surface font-body min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Persistent Horizontal Top Navigation Bar (Shell Parity) -->
+    <header class="bg-surface border-b border-outline-variant sticky top-0 z-30">
+      <div class="max-w-[1440px] mx-auto px-gutter-lg h-16 flex items-center justify-between gap-4">
+        <!-- Brand Logo -->
+        <div class="flex items-center gap-3 shrink-0">
+          <div class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center">
+            <i data-lucide="truck" class="w-5 h-5"></i>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-sm text-primary tracking-tight leading-none">NEXUS</span>
+            <span class="font-label text-label-sm text-on-surface-variant leading-tight">Logistics</span>
+          </div>
+        </div>
+
+        <!-- Primary Horizontal Nav Links -->
+        <nav aria-label="Primary Navigation" class="flex items-center gap-1 overflow-x-auto">
+          <a href="../nexus_logistics_dashboard_desktop/code.html" class="px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-sm whitespace-nowrap transition-colors duration-state-change">
+            Dashboard
+          </a>
+          <a href="../nexus_logistics_parcel_management_desktop/code.html" class="px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-sm whitespace-nowrap transition-colors duration-state-change">
+            Parcels
+          </a>
+          <a href="../nexus_logistics_riders_management_desktop/code.html" class="px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-sm whitespace-nowrap transition-colors duration-state-change">
+            Riders
+          </a>
+          <a href="../nexus_logistics_routes_optimization_desktop/code.html" class="px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-sm whitespace-nowrap transition-colors duration-state-change">
+            Routes
+          </a>
+          <a href="../nexus_logistics_disruptions_management_desktop/code.html" aria-current="page" class="inline-flex items-center gap-1.5 px-3 py-2 rounded bg-primary-container text-primary font-label text-label-sm whitespace-nowrap">
+            <span>Disruptions</span>
+            <span id="nx-disruption-badge" style="display:none" class="inline-flex items-center justify-center min-w-4 h-4 px-1.5 rounded-full bg-error text-on-error font-label text-label-sm tabular-nums">0</span>
+          </a>
+          <a href="../nexus_logistics_ai_predictions_desktop/code.html" class="px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-sm whitespace-nowrap transition-colors duration-state-change">
+            AI Predictions
+          </a>
+          <a href="../nexus_logistics_analytics_management_desktop/code.html" class="px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-sm whitespace-nowrap transition-colors duration-state-change">
+            Analytics
+          </a>
+        </nav>
+
+        <!-- Right Global Controls: Location Selector, Notifications, Admin Profile -->
+        <div class="flex items-center gap-3 shrink-0">
+          <button type="button" class="inline-flex items-center gap-2 px-3 py-1.5 rounded bg-surface-container-low border border-outline-variant text-on-surface hover:border-secondary transition-colors duration-state-change">
+            <i data-lucide="map-pin" class="w-4 h-4 text-secondary"></i>
+            <span class="font-label text-label-sm">Bhopal, MP</span>
+            <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-on-surface-variant"></i>
+          </button>
+
+          <button id="nx-notif-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-9 h-9 rounded bg-surface text-on-surface-variant border border-outline-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change">
+            <i data-lucide="bell" class="w-4 h-4"></i>
+            <span id="nx-notif-dot" style="display:none" class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-error"></span>
+          </button>
+
+          <div id="nx-user-box" class="flex items-center gap-2.5 pl-2 border-l border-outline-variant">
+            <div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-sm" id="nx-user-avatar">·</div>
+            <div class="hidden xl:flex flex-col">
+              <span class="font-label text-label-sm text-on-surface leading-none" id="nx-user-name">Account</span>
+              <span class="font-body text-label-sm text-on-surface-variant leading-tight" id="nx-user-role"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-[1440px] w-full mx-auto px-gutter-lg py-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- Page Header -->
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h1 class="font-headline text-headline-lg text-on-surface">Disruptions Management</h1>
+          <p class="font-body text-body-sm text-on-surface-variant mt-0.5">
+            Triage live delivery incidents across Bhopal, review affected parcels, and execute minimum-disruption recovery plans
+          </p>
+        </div>
+        <div class="flex items-center gap-3">
+          <button id="refresh-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-surface text-on-surface border border-outline-variant hover:bg-surface-container-low transition-colors duration-state-change">
+            <i data-lucide="refresh-cw" class="w-4 h-4 text-on-surface-variant"></i>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Refresh Incidents</span>
+          </button>
+          <button id="log-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-secondary text-on-secondary hover:bg-primary transition-colors duration-state-change">
+            <i data-lucide="plus" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Log Disruption</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 5-Card Disruption Summary Strip -->
+      <section aria-label="Disruption Summary" class="grid grid-cols-2 md:grid-cols-5 gap-gutter-md items-stretch">
+        <article class="bg-surface border border-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col gap-1">
+          <span class="font-label text-label-sm text-on-surface-variant">Active Disruptions</span>
+          <p id="d-active" class="font-headline text-headline-lg text-error tabular-nums">0</p>
+          <span id="d-active-sub" class="font-body text-label-sm text-on-surface-variant">—</span>
+        </article>
+        <article class="bg-surface border border-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col gap-1">
+          <span class="font-label text-label-sm text-on-surface-variant">Vehicle Breakdown</span>
+          <p id="d-breakdown" class="font-headline text-headline-lg text-on-surface tabular-nums">0</p>
+          <span id="d-breakdown-sub" class="font-body text-label-sm text-error">—</span>
+        </article>
+        <article class="bg-surface border border-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col gap-1">
+          <span class="font-label text-label-sm text-on-surface-variant">Rider Unavailable</span>
+          <p id="d-unavail" class="font-headline text-headline-lg text-on-surface tabular-nums">0</p>
+          <span id="d-unavail-sub" class="font-body text-label-sm text-warning">—</span>
+        </article>
+        <article class="bg-surface border border-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col gap-1">
+          <span class="font-label text-label-sm text-on-surface-variant">Urgent / Cancelled</span>
+          <p id="d-urgent" class="font-headline text-headline-lg text-on-surface tabular-nums">0</p>
+          <span id="d-urgent-sub" class="font-body text-label-sm text-secondary">—</span>
+        </article>
+        <article class="bg-surface border border-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col gap-1">
+          <span class="font-label text-label-sm text-on-surface-variant">Delivery Delays</span>
+          <p id="d-delay" class="font-headline text-headline-lg text-on-surface tabular-nums">0</p>
+          <span id="d-delay-sub" class="font-body text-label-sm text-warning">—</span>
+        </article>
+      </section>
+
+      <!-- Category Filter Tabs -->
+      <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter disruptions by type">
+        <button type="button" data-disruption-filter="All" aria-pressed="true" class="px-3 py-1.5 rounded bg-primary text-on-primary font-label text-label-sm transition-colors duration-state-change">
+          All Incidents (5)
+        </button>
+        <button type="button" data-disruption-filter="Breakdown" aria-pressed="false" class="px-3 py-1.5 rounded bg-surface text-on-surface-variant border border-outline-variant hover:bg-surface-container-low font-label text-label-sm transition-colors duration-state-change">
+          Vehicle Breakdown
+        </button>
+        <button type="button" data-disruption-filter="Unavailable" aria-pressed="false" class="px-3 py-1.5 rounded bg-surface text-on-surface-variant border border-outline-variant hover:bg-surface-container-low font-label text-label-sm transition-colors duration-state-change">
+          Rider Unavailable
+        </button>
+        <button type="button" data-disruption-filter="Urgent" aria-pressed="false" class="px-3 py-1.5 rounded bg-surface text-on-surface-variant border border-outline-variant hover:bg-surface-container-low font-label text-label-sm transition-colors duration-state-change">
+          New Urgent Order
+        </button>
+        <button type="button" data-disruption-filter="Cancellation" aria-pressed="false" class="px-3 py-1.5 rounded bg-surface text-on-surface-variant border border-outline-variant hover:bg-surface-container-low font-label text-label-sm transition-colors duration-state-change">
+          Customer Cancellation
+        </button>
+        <button type="button" data-disruption-filter="Delay" aria-pressed="false" class="px-3 py-1.5 rounded bg-surface text-on-surface-variant border border-outline-variant hover:bg-surface-container-low font-label text-label-sm transition-colors duration-state-change">
+          Delivery Delays
+        </button>
+      </div>
+
+      <!-- Main Split: Incident List (7 cols) + Recovery Action Panel (5 cols) -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+        <!-- Left: Active Disruptions List -->
+        <div id="disruption-list" class="lg:col-span-7 flex flex-col gap-3">
+          
+        </div>
+
+        <!-- Right: Recovery Action Panel -->
+        <aside class="lg:col-span-5 bg-surface border border-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-5 sticky top-20">
+          <header class="flex items-start justify-between gap-3 pb-4 border-b border-outline-variant">
+            <div>
+              <span class="font-label text-label-sm text-secondary">Selected Incident</span>
+              <h2 id="panel-title" class="font-headline text-headline-md text-on-surface mt-0.5">Vehicle Breakdown — MP-04-CD-4412</h2>
+              <p id="panel-meta" class="font-body text-body-sm text-on-surface-variant mt-1">Rider: Deepak Patel • Arera Colony E-4 • 14 pending parcels</p>
+            </div>
+            <span id="panel-status" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-error-container text-on-error-container font-label text-label-sm shrink-0">Open</span>
+          </header>
+
+          <!-- Recommended Recovery Action -->
+          <div class="p-4 rounded-md bg-primary-container border border-outline-variant flex flex-col gap-2">
+            <div class="flex items-center gap-2 text-primary">
+              <i data-lucide="sparkles" class="w-4 h-4"></i>
+              <span id="panel-action-label" class="font-label text-label-sm">Incident Details</span>
+            </div>
+            <p id="panel-action" class="font-body text-body-md text-on-surface">
+              Reassign 10 parcels to Amit Verma (Arera E-5, 1.2 km away) and 4 parcels to Karan Rajput (standby at Depot). Estimated additional distance: +4.2 km.
+            </p>
+          </div>
+
+          <!-- Affected Parcels Sample -->
+          <div class="flex flex-col gap-2.5">
+            <h3 id="panel-parcels-title" class="font-label text-label-sm text-on-surface-variant">Affected Parcels (0)</h3>
+            <div id="panel-parcels" class="divide-y divide-outline-variant border border-outline-variant rounded-md"></div>
+          </div>
+
+          <!-- Action Buttons -->
+          <footer class="pt-3 border-t border-outline-variant flex flex-col gap-2.5">
+            <button id="resolve-disruption-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full py-2 px-4 rounded bg-secondary text-on-secondary hover:bg-primary font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Resolve Disruption</span>
+            </button>
+            <button id="reassign-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="w-full py-2 px-4 rounded bg-surface text-on-surface border border-outline-variant hover:bg-surface-container-low font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Open Rider Reassignment</span>
+            </button>
+          </footer>
+        </aside>
+
+      </section>
+
+    </main>
+  </div>
+
+
+
+  <!-- Log Disruption Modal -->
+  <div id="log-disruption-modal" class="hidden fixed inset-0 z-40 bg-on-surface/30 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="log-disruption-title">
+    <div class="w-full max-w-lg bg-surface border border-outline-variant rounded-md shadow-md p-gutter-lg flex flex-col gap-5">
+      <header class="flex items-center justify-between pb-3 border-b border-outline-variant">
+        <h2 id="log-disruption-title" class="font-headline text-headline-md text-on-surface">Log Disruption</h2>
+        <button type="button" data-close-log aria-label="Close modal" class="w-8 h-8 rounded border border-outline-variant flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </header>
+      <form id="dform" class="flex flex-col gap-4" novalidate>
+        <div class="grid grid-cols-2 gap-4">
+          <label class="flex flex-col gap-1"><span class="font-label text-label-sm text-on-surface">Incident Type</span>
+            <select id="df-type" class="rounded border border-outline-variant bg-surface-container-low px-3 py-2 text-body-md focus:border-secondary focus-visible:ring-2 focus-visible:ring-secondary focus:outline-none"><option value="Breakdown">Vehicle Breakdown</option><option value="Unavailable">Rider Unavailable</option><option value="Urgent">New Urgent Order</option><option value="Cancellation">Customer Cancellation</option><option value="Delay">Delivery Delay</option></select></label>
+          <label class="flex flex-col gap-1"><span class="font-label text-label-sm text-on-surface">Severity</span>
+            <select id="df-severity" class="rounded border border-outline-variant bg-surface-container-low px-3 py-2 text-body-md focus:border-secondary focus-visible:ring-2 focus-visible:ring-secondary focus:outline-none"><option>Low</option><option selected>Medium</option><option>High</option></select></label>
+        </div>
+        <label class="flex flex-col gap-1"><span class="font-label text-label-sm text-on-surface">Affected Rider (optional)</span>
+          <select id="df-rider" class="rounded border border-outline-variant bg-surface-container-low px-3 py-2 text-body-md focus:border-secondary focus-visible:ring-2 focus-visible:ring-secondary focus:outline-none"></select></label>
+        <label class="flex flex-col gap-1"><span class="font-label text-label-sm text-on-surface">Description</span>
+          <textarea id="df-desc" rows="3" maxlength="2000" placeholder="e.g. Engine failure near Arera Colony E-4, 14 parcels pending" class="rounded border border-outline-variant bg-surface-container-low px-3 py-2 text-body-md focus:border-secondary focus-visible:ring-2 focus-visible:ring-secondary focus:outline-none"></textarea></label>
+        <div id="dform-error" role="alert" style="display:none" class="rounded border border-error bg-error-container text-on-error-container px-3 py-2 font-label text-label-sm"></div>
+        <div class="flex items-center justify-end gap-3 pt-3 border-t border-outline-variant">
+          <button type="button" data-close-log class="px-4 py-2 rounded border border-outline-variant bg-surface text-on-surface font-label text-label-lg hover:bg-surface-container-low">Cancel</button>
+          <button type="submit" id="dform-submit" class="px-4 py-2 rounded bg-secondary text-on-secondary hover:bg-primary font-label text-label-lg">Log Disruption</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <script src="../frontend-integration/page-disruptions.js"></script>
+</body></html>

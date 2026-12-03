@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXUS Logistics - Route Optimization</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #2458d3;
+    --navy: #142b55;
+    --bg: #f5f7fb;
+    --border: #e5eaf2;
+    --text: #18243a;
+    --muted: #718096;
+    --green: #198754;
+}
+
+body {
+    font-family: Inter, Segoe UI, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 13px;
+}
+
+/* NAVBAR */
+
+.topbar {
+    height: 62px;
+    background: white;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 24px;
+    gap: 25px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--navy);
+    font-weight: 800;
+    min-width: 145px;
+}
+
+.brand-icon {
+    background: var(--primary);
+    color: white;
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    font-size: 18px;
+}
+
+.brand small {
+    display: block;
+    font-size: 10px;
+    color: var(--muted);
+    font-weight: 400;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex: 1;
+}
+
+nav a {
+    text-decoration: none;
+    color: #536178;
+    font-size: 12px;
+    padding: 22px 0;
+    white-space: nowrap;
+}
+
+nav a.active {
+    color: var(--primary);
+    font-weight: 700;
+    border-bottom: 2px solid var(--primary);
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    white-space: nowrap;
+    font-size: 11px;
+}
+
+.avatar {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #203d83;
+    color: white;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+}
+
+/* MAIN */
+
+main {
+    max-width: 1440px;
+    margin: auto;
+    padding: 22px 24px;
+}
+
+.page-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 18px;
+}
+
+.page-heading h1 {
+    font-size: 23px;
+    color: var(--navy);
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.actions {
+    display: flex;
+    gap: 9px;
+}
+
+.btn {
+    padding: 10px 14px;
+    border-radius: 7px;
+    border: 1px solid #d7dfec;
+    background: white;
+    color: #34435d;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+}
+
+/* STATISTICS */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.stat-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 15px;
+}
+
+.stat-card label {
+    display: block;
+    color: #68758b;
+    font-size: 11px;
+    margin-bottom: 8px;
+}
+
+.stat-card h2 {
+    font-size: 23px;
+    color: var(--navy);
+}
+
+.stat-card small {
+    display: block;
+    color: var(--muted);
+    margin-top: 5px;
+    font-size: 10px;
+}
+
+.green {
+    color: var(--green) !important;
+}
+
+/* CONTENT GRID */
+
+.content-grid {
+    display: grid;
+    grid-template-columns: 1.85fr .95fr;
+    gap: 14px;
+    margin-bottom: 14px;
+}
+
+.panel {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    overflow: hidden;
+}
+
+.panel-header {
+    padding: 14px 16px;
+    border-bottom: 1px solid #edf0f5;
+}
+
+.panel-header h3 {
+    font-size: 14px;
+    color: #253654;
+    margin-bottom: 4px;
+}
+
+.panel-header p {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+/* ROUTE MAP */
+
+.tabs {
+    display: flex;
+    gap: 7px;
+    padding: 10px 14px;
+}
+
+.tab {
+    border: 0;
+    background: #f1f4f9;
+    color: #64718a;
+    border-radius: 20px;
+    padding: 7px 12px;
+    cursor: pointer;
+    font-size: 10px;
+}
+
+.tab.active {
+    background: var(--primary);
+    color: white;
+}
+
+.map {
+    height: 310px;
+    position: relative;
+    background: #f9fafc;
+}
+
+.map svg {
+    width: 100%;
+    height: 100%;
+}
+
+.map-legend {
+    position: absolute;
+    bottom: 12px;
+    left: 14px;
+    background: white;
+    border: 1px solid var(--border);
+    padding: 7px 10px;
+    border-radius: 6px;
+    font-size: 10px;
+}
+
+.map-credit {
+    position: absolute;
+    bottom: 10px;
+    right: 12px;
+    font-size: 9px;
+    color: var(--muted);
+}
+
+/* STOP SEQUENCE */
+
+.sequence {
+    padding: 14px;
+}
+
+.sequence-title {
+    font-weight: 700;
+    font-size: 12px;
+    color: #233653;
+}
+
+.sequence-meta {
+    color: var(--muted);
+    font-size: 10px;
+    margin: 5px 0 15px;
+}
+
+.stop {
+    display: flex;
+    gap: 10px;
+    position: relative;
+    padding-bottom: 16px;
+}
+
+.stop:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    left: 11px;
+    top: 23px;
+    bottom: 0;
+    width: 1px;
+    background: #dce4f1;
+}
+
+.stop-icon {
+    width: 23px;
+    height: 23px;
+    border-radius: 7px;
+    background: var(--primary);
+    color: white;
+    display: grid;
+    place-items: center;
+    font-size: 10px;
+    font-weight: bold;
+    z-index: 1;
+    flex-shrink: 0;
+}
+
+.stop-icon.origin {
+    background: #19366f;
+}
+
+.stop b {
+    display: block;
+    font-size: 10px;
+    margin: 2px 0 4px;
+}
+
+.stop small {
+    color: var(--muted);
+    font-size: 9px;
+}
+
+/* BOTTOM GRID */
+
+.bottom-grid {
+    display: grid;
+    grid-template-columns: 1.2fr .8fr;
+    gap: 14px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    white-space: nowrap;
+}
+
+th, td {
+    text-align: left;
+    padding: 11px 13px;
+    border-bottom: 1px solid #edf0f5;
+    font-size: 10px;
+}
+
+th {
+    background: #fbfcfe;
+    color: #738097;
+}
+
+td {
+    color: #40506a;
+}
+
+.rider {
+    font-weight: 650;
+    color: #273955;
+}
+
+/* WORKLOAD */
+
+.workload {
+    padding: 15px;
+}
+
+.workload-row {
+    margin-bottom: 17px;
+}
+
+.workload-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    margin-bottom: 7px;
+}
+
+.workload-info b {
+    color: #2b3b56;
+}
+
+.progress {
+    height: 7px;
+    background: #edf1f7;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: #16844e;
+    border-radius: 10px;
+}
+
+.progress-fill.blue {
+    background: #2860d6;
+}
+
+.status {
+    background: #eaf7ef;
+    color: #16804a;
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 9px;
+    font-weight: 700;
+}
+
+.toast {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    background: var(--navy);
+    color: white;
+    padding: 12px 18px;
+    border-radius: 8px;
+    display: none;
+    z-index: 20;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 950px) {
+    nav {
+        gap: 12px;
+        overflow-x: auto;
+    }
+
+    .content-grid,
+    .bottom-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 650px) {
+    .topbar {
+        height: auto;
+        flex-wrap: wrap;
+        padding: 10px 12px;
+    }
+
+    nav {
+        order: 3;
+        flex-basis: 100%;
+    }
+
+    nav a {
+        padding: 8px 0;
+    }
+
+    main {
+        padding: 15px 12px;
+    }
+
+    .page-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .stat-card h2 {
+        font-size: 19px;
+    }
+
+    .map {
+        height: 260px;
+    }
+
+    .profile .profile-name {
+        display: none;
+    }
+}
+</style>
+  <script src="../frontend-integration/api-client.js"></script>
+  <script src="../frontend-integration/ui.js"></script>
+  <script src="../frontend-integration/app-shell.js"></script>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<header class="topbar">
+
+    <div class="brand">
+        <div class="brand-icon">N</div>
+        <div>NEXUS<small>Logistics</small></div>
+    </div>
+
+    <nav>
+        <a href="../nexus_logistics_dashboard_desktop/code.html">Dashboard</a>
+        <a href="../nexus_logistics_parcel_management_desktop/code.html">Parcels</a>
+        <a href="../nexus_logistics_riders_management_desktop/code.html">Riders</a>
+        <a href="#" class="active">Routes</a>
+        <a href="../nexus_logistics_disruptions_management_desktop/code.html">Disruptions</a>
+        <a href="../nexus_logistics_ai_predictions_desktop/code.html">AI Predictions</a>
+        <a href="../nexus_logistics_analytics_management_desktop/code.html">Analytics</a>
+    </nav>
+
+    <div class="profile" id="nx-user-box">
+        <span>⌖ Bhopal, MP</span>
+        <div class="avatar" id="nx-user-avatar">·</div>
+        <div class="profile-name">
+            <b id="nx-user-name">Account</b><br>
+            <span id="nx-user-role"></span>
+        </div>
+    </div>
+
+</header>
+
+<main>
+
+    <!-- PAGE TITLE -->
+
+    <section class="page-heading">
+
+        <div>
+            <h1>Route Optimization</h1>
+            <p class="subtitle">
+                OR-Tools multi-rider route planning from MP Nagar Depot across Bhopal delivery zones
+            </p>
+        </div>
+
+        <div class="actions">
+            <button class="btn" id="reoptimize">↻ Re-optimize</button>
+            <button class="btn btn-primary" id="optimize">☷ Optimize Routes</button>
+        </div>
+
+    </section>
+
+    <!-- STATISTICS -->
+
+    <section class="stats">
+
+        <div class="stat-card">
+            <label>Total Route Distance</label>
+            <h2>418.6 km</h2>
+            <small class="green">↓ 14.2% vs unoptimized</small>
+        </div>
+
+        <div class="stat-card">
+            <label>Est. Fleet Duration</label>
+            <h2>6h 42m</h2>
+            <small>Avg. 28.4 mins / stop</small>
+        </div>
+
+        <div class="stat-card">
+            <label>Scheduled Stops</label>
+            <h2>286</h2>
+            <small>Across 24 active routes</small>
+        </div>
+
+        <div class="stat-card">
+            <label>Workload Balance</label>
+            <h2 class="green">92%</h2>
+            <small>Max variance: ±4 stops</small>
+        </div>
+
+    </section>
+
+    <!-- MAP AND STOP SEQUENCE -->
+
+    <section class="content-grid">
+
+        <!-- MAP -->
+
+        <article class="panel">
+
+            <div class="panel-header">
+                <h3>Bhopal Multi-Rider Route Map</h3>
+                <p>Select a rider route to inspect the optimized delivery stops from MP Nagar Depot</p>
+            </div>
+
+            <div class="tabs">
+                <button class="tab active" data-route="all">All Routes</button>
+                <button class="tab" data-route="vikram">R1: Vikram</button>
+                <button class="tab" data-route="amit">R2: Amit</button>
+                <button class="tab" data-route="rohit">R3: Rohit</button>
+            </div>
+
+            <div class="map">
+
+                <svg viewBox="0 0 760 360" preserveAspectRatio="none">
+
+                    <rect width="760" height="360" fill="#f9fafc"/>
+
+                    <!-- Map roads -->
+                    <g stroke="#e1e7ef" stroke-width="2" fill="none">
+                        <path d="M-20 60 L780 310"/>
+                        <path d="M80 -20 L440 380"/>
+                        <path d="M230 -20 L230 380"/>
+                        <path d="M0 250 L760 250"/>
+                        <path d="M420 -20 L130 380"/>
+                        <path d="M600 -20 L360 380"/>
+                        <path d="M0 120 L760 120"/>
+                    </g>
+
+                    <!-- Upper Lake -->
+                    <path d="M35 70 C95 28 175 62 180 125 C170 170 90 178 45 140Z"
+                          fill="#dce8fb" stroke="#c7d8f3"/>
+
+                    <text x="80" y="116" font-size="11" fill="#6882b1">Upper Lake</text>
+                    <text x="260" y="115" font-size="10" fill="#8591a4">TT Nagar</text>
+                    <text x="520" y="70" font-size="10" fill="#8591a4">Govindpura</text>
+                    <text x="445" y="235" font-size="10" fill="#8591a4">Arera Colony</text>
+                    <text x="105" y="300" font-size="10" fill="#8591a4">MP Nagar</text>
+
+                    <!-- Rider routes -->
+                    <g id="route-lines" fill="none"
+                       stroke-linecap="round"
+                       stroke-linejoin="round"
+                       stroke-width="4">
+
+                        <path id="line-vikram" stroke="#2860d6"
+                              d="M390 180 L445 150 L520 132 L585 145 L505 220"/>
+
+                        <path id="line-amit" stroke="#16844e"
+                              d="M390 180 L440 220 L490 238 L555 255 L605 220"/>
+
+                        <path id="line-rohit" stroke="#c66a13"
+                              d="M390 180 L320 245 L295 295 L355 315"/>
+
+                    </g>
+
+                    <!-- Route stops -->
+                    <g fill="#2860d6" stroke="white" stroke-width="3">
+                        <circle cx="445" cy="150" r="8"/>
+                        <circle cx="520" cy="132" r="8"/>
+                        <circle cx="585" cy="145" r="8"/>
+                        <circle cx="505" cy="220" r="8"/>
+                    </g>
+
+                    <g fill="#16844e" stroke="white" stroke-width="3">
+                        <circle cx="440" cy="220" r="8"/>
+                        <circle cx="490" cy="238" r="8"/>
+                        <circle cx="555" cy="255" r="8"/>
+                        <circle cx="605" cy="220" r="8"/>
+                    </g>
+
+                    <g fill="#c66a13" stroke="white" stroke-width="3">
+                        <circle cx="320" cy="245" r="8"/>
+                        <circle cx="295" cy="295" r="8"/>
+                        <circle cx="355" cy="315" r="8"/>
+                    </g>
+
+                    <!-- Depot -->
+                    <rect x="375" y="165" width="30" height="30" rx="6" fill="#1d3d7d"/>
+                    <text x="390" y="185" text-anchor="middle"
+                          font-size="13" font-weight="bold" fill="white">D</text>
+
+                    <g font-size="10" fill="white" font-weight="bold" text-anchor="middle">
+                        <text x="445" y="154">1</text>
+                        <text x="520" y="136">2</text>
+                        <text x="585" y="149">3</text>
+                        <text x="505" y="224">4</text>
+                    </g>
+
+                </svg>
+
+                <div class="map-legend">▣ MP Nagar Depot (Origin)</div>
+
+                <div class="map-credit">
+                    Illustrative route preview · OpenStreetMap integration planned
+                </div>
+
+            </div>
+
+        </article>
+
+        <!-- STOP SEQUENCE -->
+
+        <article class="panel">
+
+            <div class="panel-header">
+                <h3>Stop-by-Stop Sequence</h3>
+                <p>Selected route: <b id="selected-name">R1: Vikram Singh</b></p>
+            </div>
+
+            <div class="sequence">
+
+                <div class="sequence-title">R1: Vikram Singh</div>
+
+                <div class="sequence-meta">
+                    14 stops • 28.4 km • Est. 1h 45m
+                </div>
+
+                <div class="stop">
+                    <div class="stop-icon origin">D</div>
+                    <div>
+                        <b>MP Nagar Zone-II Depot</b>
+                        <small>Depart 09:00 AM • 38 parcels loaded</small>
+                    </div>
+                </div>
+
+                <div class="stop">
+                    <div class="stop-icon">1</div>
+                    <div>
+                        <b>DB City Mall Road, MP Nagar</b>
+                        <small>2.1 km • ETA 09:12 AM • 4 parcels</small>
+                    </div>
+                </div>
+
+                <div class="stop">
+                    <div class="stop-icon">2</div>
+                    <div>
+                        <b>Govindpura Sector B</b>
+                        <small>5.8 km • ETA 09:34 AM • 3 parcels</small>
+                    </div>
+                </div>
+
+                <div class="stop">
+                    <div class="stop-icon">3</div>
+                    <div>
+                        <b>BHEL Piplani Gate</b>
+                        <small>9.4 km • ETA 10:02 AM • 4 parcels</small>
+                    </div>
+                </div>
+
+                <div class="stop">
+                    <div class="stop-icon">4</div>
+                    <div>
+                        <b>Habibganj Naka</b>
+                        <small>14.2 km • ETA 10:28 AM • 3 parcels</small>
+                    </div>
+                </div>
+
+            </div>
+
+        </article>
+
+    </section>
+
+    <!-- RIDER SUMMARY AND WORKLOAD -->
+
+    <section class="bottom-grid">
+
+        <article class="panel">
+
+            <div class="panel-header">
+                <h3>Rider-wise Route Summary</h3>
+                <p>Distance, estimated duration, and stop counts per active route</p>
+            </div>
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Rider</th>
+                        <th>Zone</th>
+                        <th>Stops</th>
+                        <th>Distance</th>
+                        <th>Est. Duration</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td class="rider">Vikram Singh</td>
+                        <td>MP Nagar & Govindpura</td>
+                        <td>14</td>
+                        <td>28.4 km</td>
+                        <td>1h 45m</td>
+                    </tr>
+
+                    <tr>
+                        <td class="rider">Amit Verma</td>
+                        <td>Arera Colony & Shahpura</td>
+                        <td>12</td>
+                        <td>24.1 km</td>
+                        <td>1h 32m</td>
+                    </tr>
+
+                    <tr>
+                        <td class="rider">Rohit Sharma</td>
+                        <td>Kolar Road</td>
+                        <td>16</td>
+                        <td>34.8 km</td>
+                        <td>2h 10m</td>
+                    </tr>
+
+                    <tr>
+                        <td class="rider">Karan Rajput</td>
+                        <td>Bairagarh & TT Nagar</td>
+                        <td>11</td>
+                        <td>22.6 km</td>
+                        <td>1h 15m</td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </article>
+
+        <!-- WORKLOAD -->
+
+        <article class="panel">
+
+            <div class="panel-header"
+                 style="display:flex;justify-content:space-between;align-items:center">
+
+                <div>
+                    <h3>Workload Distribution</h3>
+                    <p>Capacity utilization across active Bhopal riders</p>
+                </div>
+
+                <span class="status">Balanced</span>
+
+            </div>
+
+            <div class="workload">
+
+                <div class="workload-row">
+                    <div class="workload-info">
+                        <b>Vikram Singh</b>
+                        <span>38 / 45 parcels (84%)</span>
+                    </div>
+                    <div class="progress">
+                        <div class="progress-fill" style="width:84%"></div>
+                    </div>
+                </div>
+
+                <div class="workload-row">
+                    <div class="workload-info">
+                        <b>Amit Verma</b>
+                        <span>31 / 45 parcels (69%)</span>
+                    </div>
+                    <div class="progress">
+                        <div class="progress-fill" style="width:69%"></div>
+                    </div>
+                </div>
+
+                <div class="workload-row">
+                    <div class="workload-info">
+                        <b>Rohit Sharma</b>
+                        <span>41 / 45 parcels (91%)</span>
+                    </div>
+                    <div class="progress">
+                        <div class="progress-fill" style="width:91%"></div>
+                    </div>
+                </div>
+
+                <div class="workload-row">
+                    <div class="workload-info">
+                        <b>Karan Rajput</b>
+                        <span>29 / 45 parcels (64%)</span>
+                    </div>
+                    <div class="progress">
+                        <div class="progress-fill blue" style="width:64%"></div>
+                    </div>
+                </div>
+
+            </div>
+
+        </article>
+
+    </section>
+
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+
+// Notification message
+
+function notify(message) {
+    const toast = document.getElementById("toast");
+
+    toast.textContent = message;
+    toast.style.display = "block";
+
+    setTimeout(() => {
+        toast.style.display = "none";
+    }, 2500);
+}
+
+// Route filter
+
+document.querySelectorAll(".tab").forEach(tab => {
+
+    tab.addEventListener("click", () => {
+
+        document.querySelectorAll(".tab").forEach(item => {
+            item.classList.remove("active");
+        });
+
+        tab.classList.add("active");
+
+        const route = tab.dataset.route;
+
+        const names = {
+            all: "All Active Riders",
+            vikram: "R1: Vikram Singh",
+            amit: "R2: Amit Verma",
+            rohit: "R3: Rohit Sharma"
+        };
+
+        document.getElementById("selected-name").textContent =
+            names[route];
+
+        document.querySelectorAll("#route-lines path").forEach(path => {
+
+            path.style.opacity =
+                route === "all" || path.id === "line-" + route
+                    ? "1"
+                    : "0.12";
+
+        });
+
+        notify("Showing " + names[route]);
+
+    });
+
+});
+
+// Optimize routes button
+
+document.getElementById("optimize").addEventListener("click", () => {
+    notify("Demo UI: OR-Tools optimization API is not connected yet.");
+});
+
+// Re-optimize button
+
+document.getElementById("reoptimize").addEventListener("click", () => {
+    notify("Demo UI: Dynamic re-optimization API is not connected yet.");
+});
+
+</script>
+
+  <script src="../frontend-integration/page-demo.js"></script>
+</body>
+</html>

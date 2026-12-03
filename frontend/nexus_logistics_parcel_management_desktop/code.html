@@ -1,0 +1,414 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parcel Management — NEXUS Logistics</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1E3A8A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EFF4FF',
+        'on-primary-container': '#1E3A8A',
+        'secondary': '#2563EB',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#DBEAFE',
+        'on-secondary-container': '#1E40AF',
+        'background': '#FFFFFF',
+        'on-background': '#0F172A',
+        'surface': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F8FAFC',
+        'surface-container': '#F1F5F9',
+        'surface-container-high': '#E2E8F0',
+        'on-surface': '#0F172A',
+        'on-surface-variant': '#475569',
+        'outline': '#64748B',
+        'outline-variant': '#E2E8F0',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#166534',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#92400E',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#991B1B',
+        'info': '#1D4ED8',
+        'on-info': '#FFFFFF',
+        'info-container': '#DBEAFE',
+        'on-info-container': '#1E40AF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="../frontend-integration/api-client.js"></script>
+  <script src="../frontend-integration/ui.js"></script>
+  <script src="../frontend-integration/app-shell.js"></script>
+</head>
+<body class="bg-surface-container-low text-on-surface font-body min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Persistent Horizontal Top Navigation Bar (Shell Parity) -->
+    <header class="bg-surface border-b border-outline-variant sticky top-0 z-30">
+      <div class="max-w-[1440px] mx-auto px-gutter-lg h-16 flex items-center justify-between gap-4">
+        <!-- Brand Logo -->
+        <div class="flex items-center gap-3 shrink-0">
+          <div class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center">
+            <i data-lucide="truck" class="w-5 h-5"></i>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-sm text-primary tracking-tight leading-none">NEXUS</span>
+            <span class="font-label text-label-sm text-on-surface-variant leading-tight">Logistics</span>
+          </div>
+        </div>
+
+        <!-- Primary Horizontal Nav Links -->
+        <nav aria-label="Primary Navigation" class="flex items-center gap-1 overflow-x-auto">
+          <a href="../nexus_logistics_dashboard_desktop/code.html" class="px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-sm whitespace-nowrap transition-colors duration-state-change">
+            Dashboard
+          </a>
+          <a href="../nexus_logistics_parcel_management_desktop/code.html" aria-current="page" class="px-3 py-2 rounded bg-primary-container text-primary font-label text-label-sm whitespace-nowrap">
+            Parcels
+          </a>
+          <a href="../nexus_logistics_riders_management_desktop/code.html" class="px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-sm whitespace-nowrap transition-colors duration-state-change">
+            Riders
+          </a>
+          <a href="../nexus_logistics_routes_optimization_desktop/code.html" class="px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-sm whitespace-nowrap transition-colors duration-state-change">
+            Routes
+          </a>
+          <a href="../nexus_logistics_disruptions_management_desktop/code.html" class="inline-flex items-center gap-1.5 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-sm whitespace-nowrap transition-colors duration-state-change">
+            <span>Disruptions</span>
+            <span id="nx-disruption-badge" style="display:none" class="inline-flex items-center justify-center min-w-4 h-4 px-1.5 rounded-full bg-error text-on-error font-label text-label-sm tabular-nums">0</span>
+          </a>
+          <a href="../nexus_logistics_ai_predictions_desktop/code.html" class="px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-sm whitespace-nowrap transition-colors duration-state-change">
+            AI Predictions
+          </a>
+          <a href="../nexus_logistics_analytics_management_desktop/code.html" class="px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-sm whitespace-nowrap transition-colors duration-state-change">
+            Analytics
+          </a>
+        </nav>
+
+        <!-- Right Global Controls: Location Selector, Notifications, Admin Profile -->
+        <div class="flex items-center gap-3 shrink-0">
+          <button type="button" class="inline-flex items-center gap-2 px-3 py-1.5 rounded bg-surface-container-low border border-outline-variant text-on-surface hover:border-secondary transition-colors duration-state-change">
+            <i data-lucide="map-pin" class="w-4 h-4 text-secondary"></i>
+            <span class="font-label text-label-sm">Bhopal, MP</span>
+            <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-on-surface-variant"></i>
+          </button>
+
+          <button id="nx-notif-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-9 h-9 rounded bg-surface text-on-surface-variant border border-outline-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change">
+            <i data-lucide="bell" class="w-4 h-4"></i>
+            <span id="nx-notif-dot" style="display:none" class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-error"></span>
+          </button>
+
+          <div id="nx-user-box" class="flex items-center gap-2.5 pl-2 border-l border-outline-variant">
+            <div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-sm" id="nx-user-avatar">·</div>
+            <div class="hidden xl:flex flex-col">
+              <span class="font-label text-label-sm text-on-surface leading-none" id="nx-user-name">Account</span>
+              <span class="font-body text-label-sm text-on-surface-variant leading-tight" id="nx-user-role"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-[1440px] w-full mx-auto px-gutter-lg py-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- Page Header -->
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h1 class="font-headline text-headline-lg text-on-surface">Parcel Management</h1>
+          <p class="font-body text-body-sm text-on-surface-variant mt-0.5">
+            Track, assign, edit, and manage all Bhopal hub shipments for today&#39;s dispatch cycle
+          </p>
+        </div>
+        <div class="flex items-center gap-3">
+          <button id="bulk-import-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-surface text-on-surface border border-outline-variant hover:bg-surface-container-low transition-colors duration-state-change">
+            <i data-lucide="upload" class="w-4 h-4 text-on-surface-variant"></i>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Bulk Import</span>
+          </button>
+          <button id="open-add-parcel-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-secondary text-on-secondary hover:bg-primary transition-colors duration-state-change">
+            <i data-lucide="plus" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Add Parcel</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Total Parcel Statistics -->
+      <section aria-label="Parcel Statistics" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-gutter-md items-stretch">
+        <article class="bg-surface border border-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col gap-1">
+          <span class="font-label text-label-sm text-on-surface-variant">Total Parcels</span>
+          <p id="stat-total" class="font-headline text-headline-lg text-on-surface tabular-nums">—</p>
+        </article>
+        <article class="bg-surface border border-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col gap-1">
+          <span class="font-label text-label-sm text-on-surface-variant">Pending</span>
+          <p id="stat-pending" class="font-headline text-headline-lg text-on-surface tabular-nums">—</p>
+        </article>
+        <article class="bg-surface border border-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col gap-1">
+          <span class="font-label text-label-sm text-info">Assigned</span>
+          <p id="stat-assigned" class="font-headline text-headline-lg text-on-surface tabular-nums">—</p>
+        </article>
+        <article class="bg-surface border border-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col gap-1">
+          <span class="font-label text-label-sm text-warning">In Transit</span>
+          <p id="stat-transit" class="font-headline text-headline-lg text-on-surface tabular-nums">—</p>
+        </article>
+        <article class="bg-surface border border-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col gap-1">
+          <span class="font-label text-label-sm text-success">Delivered</span>
+          <p id="stat-delivered" class="font-headline text-headline-lg text-on-surface tabular-nums">—</p>
+        </article>
+        <article class="bg-surface border border-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col gap-1">
+          <span class="font-label text-label-sm text-error">Failed / RTO</span>
+          <p id="stat-failed" class="font-headline text-headline-lg text-on-surface tabular-nums">—</p>
+        </article>
+      </section>
+
+      <!-- Search & Filter Toolbar -->
+      <section class="bg-surface border border-outline-variant rounded-md p-gutter-md shadow-sm flex flex-wrap items-center justify-between gap-4">
+        <!-- Search Input -->
+        <div class="relative flex-1 min-w-[280px] max-w-md">
+          <i data-lucide="search" class="w-4 h-4 text-outline absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          <input id="parcel-search" type="search" placeholder="Search by Tracking ID, Customer Name or Address..." class="w-full pl-9 pr-4 py-2 rounded bg-surface-container-low border border-outline-variant text-body-md text-on-surface placeholder:text-outline focus:border-secondary focus:ring-1 focus:ring-secondary focus:outline-none">
+        </div>
+
+        <!-- Status Filter Pills -->
+        <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter parcels by status">
+          <button type="button" data-filter-status="All" aria-pressed="true" class="px-3 py-1.5 rounded bg-primary text-on-primary font-label text-label-sm transition-colors duration-state-change">
+            All (1,284)
+          </button>
+          <button type="button" data-filter-status="Pending" aria-pressed="false" class="px-3 py-1.5 rounded bg-surface text-on-surface-variant border border-outline-variant hover:bg-surface-container-low font-label text-label-sm transition-colors duration-state-change">
+            Pending (94)
+          </button>
+          <button type="button" data-filter-status="Assigned" aria-pressed="false" class="px-3 py-1.5 rounded bg-surface text-on-surface-variant border border-outline-variant hover:bg-surface-container-low font-label text-label-sm transition-colors duration-state-change">
+            Assigned (192)
+          </button>
+          <button type="button" data-filter-status="In Transit" aria-pressed="false" class="px-3 py-1.5 rounded bg-surface text-on-surface-variant border border-outline-variant hover:bg-surface-container-low font-label text-label-sm transition-colors duration-state-change">
+            In Transit (286)
+          </button>
+          <button type="button" data-filter-status="Delivered" aria-pressed="false" class="px-3 py-1.5 rounded bg-surface text-on-surface-variant border border-outline-variant hover:bg-surface-container-low font-label text-label-sm transition-colors duration-state-change">
+            Delivered (656)
+          </button>
+          <button type="button" data-filter-status="Failed" aria-pressed="false" class="px-3 py-1.5 rounded bg-surface text-on-surface-variant border border-outline-variant hover:bg-surface-container-low font-label text-label-sm transition-colors duration-state-change">
+            Failed (56)
+          </button>
+        </div>
+      </section>
+
+      <!-- Parcel Table -->
+      <section data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="bg-surface border border-outline-variant rounded-md shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-surface-container-low border-b border-outline-variant">
+              <tr>
+                <th scope="col" class="px-4 py-3 text-on-surface-variant">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Tracking ID</span>
+                </th>
+                <th scope="col" class="px-4 py-3 text-on-surface-variant">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Customer</span>
+                </th>
+                <th scope="col" class="px-4 py-3 text-on-surface-variant">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Address (Bhopal)</span>
+                </th>
+                <th scope="col" class="px-4 py-3 text-on-surface-variant">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Priority</span>
+                </th>
+                <th scope="col" class="px-4 py-3 text-on-surface-variant">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Assigned Rider</span>
+                </th>
+                <th scope="col" class="px-4 py-3 text-on-surface-variant">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">ETA</span>
+                </th>
+                <th scope="col" class="px-4 py-3 text-on-surface-variant">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Status</span>
+                </th>
+                <th scope="col" class="px-4 py-3 text-right text-on-surface-variant">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Actions</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody id="parcel-tbody" class="divide-y divide-outline-variant"></tbody>
+          </table>
+        </div>
+
+        <!-- Pagination Footer -->
+        <footer class="px-4 py-3 bg-surface-container-low border-t border-outline-variant flex items-center justify-between">
+          <span id="page-info" class="font-body text-body-sm text-on-surface-variant tabular-nums">Loading…</span>
+          <div class="flex items-center gap-2">
+            <button type="button" id="page-prev" class="px-3 py-1 rounded border border-outline-variant bg-surface text-on-surface-variant font-label text-label-sm hover:bg-surface-container">Previous</button>
+            <button type="button" id="page-next" class="px-3 py-1 rounded border border-outline-variant bg-surface text-on-surface font-label text-label-sm hover:bg-surface-container">Next</button>
+          </div>
+        </footer>
+      </section>
+
+    </main>
+
+    <!-- Parcel Details Slide-Over Drawer (Hidden by default) -->
+    <aside id="parcel-detail-drawer" class="hidden fixed inset-0 z-40 bg-on-surface/30 flex justify-end" role="dialog" aria-modal="true" aria-labelledby="detail-id">
+      <div class="w-full max-w-md bg-surface min-h-[1024px] border-l border-outline-variant p-gutter-lg flex flex-col justify-between gap-6 overflow-y-auto" data-stitch-vh="min-h-[1024px]===min-h-screen">
+        <div class="flex flex-col gap-5">
+          <header class="flex items-center justify-between pb-4 border-b border-outline-variant">
+            <div>
+              <span class="font-label text-label-sm text-on-surface-variant">Parcel Details</span>
+              <h2 id="detail-id" class="font-mono text-headline-md text-primary mt-0.5">NX-BPL-88412</h2>
+            </div>
+            <button type="button" data-close-detail aria-label="Close details" class="w-9 h-9 rounded border border-outline-variant flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low">
+              <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+          </header>
+
+          <div class="grid grid-cols-2 gap-4 bg-surface-container-low p-4 rounded-md border border-outline-variant">
+            <div>
+              <span class="font-label text-label-sm text-on-surface-variant">Status</span>
+              <p id="detail-status" class="font-label text-label-lg text-on-surface mt-0.5">In Transit</p>
+            </div>
+            <div>
+              <span class="font-label text-label-sm text-on-surface-variant">Estimated ETA</span>
+              <p id="detail-eta" class="font-label text-label-lg text-on-surface tabular-nums mt-0.5">02:15 PM</p>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-3">
+            <div>
+              <span class="font-label text-label-sm text-on-surface-variant">Customer</span>
+              <p id="detail-customer" class="font-body text-body-md text-on-surface font-medium mt-0.5">Ananya Deshmukh</p>
+            </div>
+            <div>
+              <span class="font-label text-label-sm text-on-surface-variant">Delivery Address</span>
+              <p id="detail-address" class="font-body text-body-md text-on-surface mt-0.5">Plot 42, Zone II, MP Nagar, Bhopal 462011</p>
+            </div>
+            <div>
+              <span class="font-label text-label-sm text-on-surface-variant">Assigned Rider</span>
+              <p id="detail-rider" class="font-body text-body-md text-on-surface mt-0.5">Vikram Singh (MP-04-AB-1120)</p>
+            </div>
+          </div>
+        </div>
+
+        <footer class="pt-4 border-t border-outline-variant flex items-center gap-3">
+          <button id="detail-edit-btn" type="button" class="flex-1 py-2.5 rounded bg-secondary text-on-secondary hover:bg-primary font-label text-label-lg transition-colors duration-state-change">
+            Edit Parcel
+          </button>
+          <button id="detail-cancel-btn" type="button" class="py-2.5 px-4 rounded bg-error-container text-on-error-container hover:opacity-90 font-label text-label-lg transition-colors duration-state-change">
+            Cancel Parcel
+          </button>
+        </footer>
+      </div>
+    </aside>
+
+    <!-- Add Parcel Modal (Hidden by default) -->
+    <div id="add-parcel-modal" class="hidden fixed inset-0 z-40 bg-on-surface/30 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="add-parcel-title">
+      <div class="w-full max-w-lg bg-surface border border-outline-variant rounded-md shadow-md p-gutter-lg flex flex-col gap-5">
+        <header class="flex items-center justify-between pb-3 border-b border-outline-variant">
+          <h2 id="add-parcel-title" class="font-headline text-headline-md text-on-surface">Add New Parcel</h2>
+          <button type="button" data-close-add-modal aria-label="Close modal" class="w-8 h-8 rounded border border-outline-variant flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </header>
+
+        <form id="parcel-form" class="flex flex-col gap-4" novalidate>
+          <div class="grid grid-cols-2 gap-4">
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm text-on-surface">Customer Name</span>
+              <input id="f-customer" type="text" placeholder="e.g. Rohan Malhotra" class="rounded border border-outline-variant bg-surface-container-low px-3 py-2 text-body-md focus:border-secondary focus-visible:ring-2 focus-visible:ring-secondary focus:outline-none">
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm text-on-surface">Phone Number</span>
+              <input id="f-phone" type="tel" placeholder="+91 98260 XXXXX" class="rounded border border-outline-variant bg-surface-container-low px-3 py-2 text-body-md focus:border-secondary focus-visible:ring-2 focus-visible:ring-secondary focus:outline-none">
+            </label>
+          </div>
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-sm text-on-surface">Bhopal Delivery Address</span>
+            <input id="f-address" type="text" placeholder="House/Plot No, Sector, Locality, Bhopal" class="rounded border border-outline-variant bg-surface-container-low px-3 py-2 text-body-md focus:border-secondary focus-visible:ring-2 focus-visible:ring-secondary focus:outline-none">
+          </label>
+          <div class="grid grid-cols-2 gap-4">
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm text-on-surface">Priority</span>
+              <select id="f-priority" class="rounded border border-outline-variant bg-surface-container-low px-3 py-2 text-body-md focus:border-secondary focus-visible:ring-2 focus-visible:ring-secondary focus:outline-none">
+                <option>Standard</option>
+                <option>High</option>
+                <option>Urgent</option>
+              </select>
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm text-on-surface">Assign Rider</span>
+              <select id="f-rider" class="rounded border border-outline-variant bg-surface-container-low px-3 py-2 text-body-md focus:border-secondary focus-visible:ring-2 focus-visible:ring-secondary focus:outline-none"></select>
+            </label>
+          </div>
+          <div class="grid grid-cols-2 gap-4"><label class="flex flex-col gap-1"><span class="font-label text-label-sm text-on-surface">Zone</span><select id="f-zone" class="rounded border border-outline-variant bg-surface-container-low px-3 py-2 text-body-md focus:border-secondary focus-visible:ring-2 focus-visible:ring-secondary focus:outline-none"></select></label><label class="flex flex-col gap-1"><span class="font-label text-label-sm text-on-surface">Status</span><select id="f-status" class="rounded border border-outline-variant bg-surface-container-low px-3 py-2 text-body-md focus:border-secondary focus-visible:ring-2 focus-visible:ring-secondary focus:outline-none"></select></label></div>
+          <div id="parcel-form-error" role="alert" style="display:none" class="rounded border border-error bg-error-container text-on-error-container px-3 py-2 font-label text-label-sm"></div>
+          <div class="flex items-center justify-end gap-3 pt-3 border-t border-outline-variant">
+            <button type="button" data-close-add-modal class="px-4 py-2 rounded border border-outline-variant bg-surface text-on-surface font-label text-label-lg hover:bg-surface-container-low">
+              Cancel
+            </button>
+            <button type="submit" id="parcel-submit-btn" class="px-4 py-2 rounded bg-secondary text-on-secondary hover:bg-primary font-label text-label-lg">
+              Create Parcel
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+  </div>
+
+
+  <script src="../frontend-integration/page-parcels.js"></script>
+</body></html>

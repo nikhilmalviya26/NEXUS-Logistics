@@ -1,0 +1,583 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analytics &amp; Reports — NEXUS Logistics</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1E3A8A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EFF4FF',
+        'on-primary-container': '#1E3A8A',
+        'secondary': '#2563EB',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#DBEAFE',
+        'on-secondary-container': '#1E40AF',
+        'background': '#FFFFFF',
+        'on-background': '#0F172A',
+        'surface': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F8FAFC',
+        'surface-container': '#F1F5F9',
+        'surface-container-high': '#E2E8F0',
+        'on-surface': '#0F172A',
+        'on-surface-variant': '#475569',
+        'outline': '#64748B',
+        'outline-variant': '#E2E8F0',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#166534',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#92400E',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#991B1B',
+        'info': '#1D4ED8',
+        'on-info': '#FFFFFF',
+        'info-container': '#DBEAFE',
+        'on-info-container': '#1E40AF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+
+      const dailyBtn = document.getElementById('tab-daily');
+      const weeklyBtn = document.getElementById('tab-weekly');
+      const dailyChart = document.getElementById('chart-daily');
+      const weeklyChart = document.getElementById('chart-weekly');
+      const exportModal = document.getElementById('export-modal');
+      const openExportBtn = document.getElementById('open-export-btn');
+      const closeExportBtns = document.querySelectorAll('[data-close-export]');
+
+      if (dailyBtn && weeklyBtn && dailyChart && weeklyChart) {
+        dailyBtn.addEventListener('click', () => {
+          dailyBtn.className = 'px-3 py-1 rounded bg-primary text-on-primary font-label text-label-sm';
+          weeklyBtn.className = 'px-3 py-1 rounded bg-surface text-on-surface-variant border border-outline-variant font-label text-label-sm hover:bg-surface-container-low';
+          dailyChart.classList.remove('hidden');
+          weeklyChart.classList.add('hidden');
+        });
+        weeklyBtn.addEventListener('click', () => {
+          weeklyBtn.className = 'px-3 py-1 rounded bg-primary text-on-primary font-label text-label-sm';
+          dailyBtn.className = 'px-3 py-1 rounded bg-surface text-on-surface-variant border border-outline-variant font-label text-label-sm hover:bg-surface-container-low';
+          weeklyChart.classList.remove('hidden');
+          dailyChart.classList.add('hidden');
+        });
+      }
+
+      if (openExportBtn && exportModal) {
+        openExportBtn.addEventListener('click', () => exportModal.classList.remove('hidden'));
+      }
+      closeExportBtns.forEach((btn) => {
+        btn.addEventListener('click', () => exportModal && exportModal.classList.add('hidden'));
+      });
+    });
+  </script>
+  <script src="../frontend-integration/api-client.js"></script>
+  <script src="../frontend-integration/ui.js"></script>
+  <script src="../frontend-integration/app-shell.js"></script>
+</head>
+<body class="bg-surface-container-low text-on-surface font-body min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Persistent Horizontal Top Navigation Bar (Shell Parity) -->
+    <header class="bg-surface border-b border-outline-variant sticky top-0 z-30">
+      <div class="max-w-[1440px] mx-auto px-gutter-lg h-16 flex items-center justify-between gap-4">
+        <!-- Brand Logo -->
+        <div class="flex items-center gap-3 shrink-0">
+          <div class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center">
+            <i data-lucide="truck" class="w-5 h-5"></i>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-sm text-primary tracking-tight leading-none">NEXUS</span>
+            <span class="font-label text-label-sm text-on-surface-variant leading-tight">Logistics</span>
+          </div>
+        </div>
+
+        <!-- Primary Horizontal Nav Links -->
+        <nav aria-label="Primary Navigation" class="flex items-center gap-1 overflow-x-auto">
+          <a href="../nexus_logistics_dashboard_desktop/code.html" class="px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-sm whitespace-nowrap transition-colors duration-state-change">
+            Dashboard
+          </a>
+          <a href="../nexus_logistics_parcel_management_desktop/code.html" class="px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-sm whitespace-nowrap transition-colors duration-state-change">
+            Parcels
+          </a>
+          <a href="../nexus_logistics_riders_management_desktop/code.html" class="px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-sm whitespace-nowrap transition-colors duration-state-change">
+            Riders
+          </a>
+          <a href="../nexus_logistics_routes_optimization_desktop/code.html" class="px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-sm whitespace-nowrap transition-colors duration-state-change">
+            Routes
+          </a>
+          <a href="../nexus_logistics_disruptions_management_desktop/code.html" class="inline-flex items-center gap-1.5 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-sm whitespace-nowrap transition-colors duration-state-change">
+            <span>Disruptions</span>
+            <span id="nx-disruption-badge" style="display:none" class="inline-flex items-center justify-center min-w-4 h-4 px-1.5 rounded-full bg-error text-on-error font-label text-label-sm tabular-nums">0</span>
+          </a>
+          <a href="../nexus_logistics_ai_predictions_desktop/code.html" class="px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-sm whitespace-nowrap transition-colors duration-state-change">
+            AI Predictions
+          </a>
+          <a href="../nexus_logistics_analytics_management_desktop/code.html" aria-current="page" class="px-3 py-2 rounded bg-primary-container text-primary font-label text-label-sm whitespace-nowrap">
+            Analytics
+          </a>
+        </nav>
+
+        <!-- Right Global Controls: Location Selector, Notifications, Admin Profile -->
+        <div class="flex items-center gap-3 shrink-0">
+          <button type="button" class="inline-flex items-center gap-2 px-3 py-1.5 rounded bg-surface-container-low border border-outline-variant text-on-surface hover:border-secondary transition-colors duration-state-change">
+            <i data-lucide="map-pin" class="w-4 h-4 text-secondary"></i>
+            <span class="font-label text-label-sm">Bhopal, MP</span>
+            <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-on-surface-variant"></i>
+          </button>
+
+          <button id="nx-notif-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-9 h-9 rounded bg-surface text-on-surface-variant border border-outline-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change">
+            <i data-lucide="bell" class="w-4 h-4"></i>
+            <span id="nx-notif-dot" style="display:none" class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-error"></span>
+          </button>
+
+          <div id="nx-user-box" class="flex items-center gap-2.5 pl-2 border-l border-outline-variant">
+            <div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-sm" id="nx-user-avatar">·</div>
+            <div class="hidden xl:flex flex-col">
+              <span class="font-label text-label-sm text-on-surface leading-none" id="nx-user-name">Account</span>
+              <span class="font-body text-label-sm text-on-surface-variant leading-tight" id="nx-user-role"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-[1440px] w-full mx-auto px-gutter-lg py-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- Page Header -->
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h1 class="font-headline text-headline-lg text-on-surface">Analytics &amp; Reports</h1>
+          <p class="font-body text-body-sm text-on-surface-variant mt-0.5">
+            Delivery performance, route optimization savings, and rider workload benchmarks for Bhopal Hub
+          </p>
+        </div>
+        <div class="flex items-center gap-3">
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-surface text-on-surface border border-outline-variant hover:bg-surface-container-low transition-colors duration-state-change">
+            <i data-lucide="calendar" class="w-4 h-4 text-on-surface-variant"></i>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Last 7 Days</span>
+          </button>
+          <button id="open-export-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-secondary text-on-secondary hover:bg-primary transition-colors duration-state-change">
+            <i data-lucide="download" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Export Reports</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 4 Core Analytics KPIs -->
+      <section aria-label="Performance KPIs" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+        <article class="bg-surface border border-outline-variant rounded-md p-gutter-md shadow-sm flex items-center justify-between gap-4">
+          <div>
+            <span class="font-label text-label-sm text-on-surface-variant">Delivery Success Rate</span>
+            <p class="font-headline text-headline-lg text-success tabular-nums mt-1">95.7%</p>
+            <p class="font-body text-label-sm text-success mt-0.5">+1.8% vs last week</p>
+          </div>
+          <div class="w-10 h-10 rounded bg-success-container text-on-success-container flex items-center justify-center">
+            <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+          </div>
+        </article>
+
+        <article class="bg-surface border border-outline-variant rounded-md p-gutter-md shadow-sm flex items-center justify-between gap-4">
+          <div>
+            <span class="font-label text-label-sm text-on-surface-variant">Failed Delivery Rate</span>
+            <p class="font-headline text-headline-lg text-error tabular-nums mt-1">4.3%</p>
+            <p class="font-body text-label-sm text-on-surface-variant mt-0.5">56 RTO parcels this week</p>
+          </div>
+          <div class="w-10 h-10 rounded bg-error-container text-on-error-container flex items-center justify-center">
+            <i data-lucide="x-circle" class="w-5 h-5"></i>
+          </div>
+        </article>
+
+        <article class="bg-surface border border-outline-variant rounded-md p-gutter-md shadow-sm flex items-center justify-between gap-4">
+          <div>
+            <span class="font-label text-label-sm text-on-surface-variant">Total Distance Travelled</span>
+            <p class="font-headline text-headline-lg text-on-surface tabular-nums mt-1">2,840 <span class="text-body-sm font-normal text-on-surface-variant">km</span></p>
+            <p class="font-body text-label-sm text-success mt-0.5">-468 km saved via OR-Tools</p>
+          </div>
+          <div class="w-10 h-10 rounded bg-primary-container text-primary flex items-center justify-center">
+            <i data-lucide="navigation" class="w-5 h-5"></i>
+          </div>
+        </article>
+
+        <article class="bg-surface border border-outline-variant rounded-md p-gutter-md shadow-sm flex items-center justify-between gap-4">
+          <div>
+            <span class="font-label text-label-sm text-on-surface-variant">Average Delivery Time</span>
+            <p class="font-headline text-headline-lg text-on-surface tabular-nums mt-1">28.4 <span class="text-body-sm font-normal text-on-surface-variant">mins</span></p>
+            <p class="font-body text-label-sm text-success mt-0.5">-7.8 mins faster than baseline</p>
+          </div>
+          <div class="w-10 h-10 rounded bg-info-container text-on-info-container flex items-center justify-center">
+            <i data-lucide="timer" class="w-5 h-5"></i>
+          </div>
+        </article>
+      </section>
+
+      <!-- Middle Grid: Daily/Weekly Delivery Chart (7 cols) + Original vs Optimized Route Metrics (5 cols) -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+
+        <!-- Daily & Weekly Delivery Chart -->
+        <article class="lg:col-span-7 bg-surface border border-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col gap-4">
+          <header class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="font-headline text-headline-md text-on-surface">Delivery Volume &amp; Outcomes</h2>
+              <p class="font-body text-body-sm text-on-surface-variant">Delivered vs Failed / RTO parcels across Bhopal zones</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="tab-daily" type="button" class="px-3 py-1 rounded bg-primary text-on-primary font-label text-label-sm">Daily</button>
+              <button id="tab-weekly" type="button" class="px-3 py-1 rounded bg-surface text-on-surface-variant border border-outline-variant font-label text-label-sm hover:bg-surface-container-low">Weekly</button>
+            </div>
+          </header>
+
+          <!-- Daily Bar Chart SVG -->
+          <div id="chart-daily" class="flex-1 flex flex-col justify-end">
+            <svg viewBox="0 0 640 230" class="w-full h-56" role="img" aria-label="Daily delivery chart">
+              <line x1="40" y1="190" x2="620" y2="190" stroke="#E2E8F0" stroke-width="1"></line>
+              <line x1="40" y1="130" x2="620" y2="130" stroke="#F1F5F9" stroke-width="1"></line>
+              <line x1="40" y1="70" x2="620" y2="70" stroke="#F1F5F9" stroke-width="1"></line>
+              <!-- Y Labels -->
+              <text x="32" y="194" font-family="Inter, sans-serif" font-size="11" fill="#64748B" text-anchor="end">0</text>
+              <text x="32" y="134" font-family="Inter, sans-serif" font-size="11" fill="#64748B" text-anchor="end">700</text>
+              <text x="32" y="74" font-family="Inter, sans-serif" font-size="11" fill="#64748B" text-anchor="end">1400</text>
+
+              <!-- Mon -->
+              <rect x="65" y="65" width="28" height="125" rx="4" fill="#2563EB"></rect>
+              <rect x="97" y="178" width="16" height="12" rx="3" fill="#B91C1C"></rect>
+              <text x="87" y="210" font-family="Inter, sans-serif" font-size="11" fill="#475569" text-anchor="middle">Mon</text>
+
+              <!-- Tue -->
+              <rect x="145" y="55" width="28" height="135" rx="4" fill="#2563EB"></rect>
+              <rect x="177" y="180" width="16" height="10" rx="3" fill="#B91C1C"></rect>
+              <text x="167" y="210" font-family="Inter, sans-serif" font-size="11" fill="#475569" text-anchor="middle">Tue</text>
+
+              <!-- Wed -->
+              <rect x="225" y="72" width="28" height="118" rx="4" fill="#2563EB"></rect>
+              <rect x="257" y="179" width="16" height="11" rx="3" fill="#B91C1C"></rect>
+              <text x="247" y="210" font-family="Inter, sans-serif" font-size="11" fill="#475569" text-anchor="middle">Wed</text>
+
+              <!-- Thu -->
+              <rect x="305" y="48" width="28" height="142" rx="4" fill="#2563EB"></rect>
+              <rect x="337" y="177" width="16" height="13" rx="3" fill="#B91C1C"></rect>
+              <text x="327" y="210" font-family="Inter, sans-serif" font-size="11" fill="#475569" text-anchor="middle">Thu</text>
+
+              <!-- Fri -->
+              <rect x="385" y="58" width="28" height="132" rx="4" fill="#2563EB"></rect>
+              <rect x="417" y="181" width="16" height="9" rx="3" fill="#B91C1C"></rect>
+              <text x="407" y="210" font-family="Inter, sans-serif" font-size="11" fill="#475569" text-anchor="middle">Fri</text>
+
+              <!-- Sat -->
+              <rect x="465" y="42" width="28" height="148" rx="4" fill="#2563EB"></rect>
+              <rect x="497" y="176" width="16" height="14" rx="3" fill="#B91C1C"></rect>
+              <text x="487" y="210" font-family="Inter, sans-serif" font-size="11" fill="#475569" text-anchor="middle">Sat</text>
+
+              <!-- Sun -->
+              <rect x="545" y="95" width="28" height="95" rx="4" fill="#2563EB"></rect>
+              <rect x="577" y="183" width="16" height="7" rx="3" fill="#B91C1C"></rect>
+              <text x="567" y="210" font-family="Inter, sans-serif" font-size="11" fill="#475569" text-anchor="middle">Sun</text>
+            </svg>
+          </div>
+
+          <!-- Weekly Bar Chart SVG (Hidden by default) -->
+          <div id="chart-weekly" class="hidden flex-1 flex flex-col justify-end">
+            <svg viewBox="0 0 640 230" class="w-full h-56" role="img" aria-label="Weekly delivery chart">
+              <line x1="40" y1="190" x2="620" y2="190" stroke="#E2E8F0" stroke-width="1"></line>
+              <rect x="90" y="75" width="48" height="115" rx="4" fill="#2563EB"></rect>
+              <rect x="144" y="172" width="24" height="18" rx="3" fill="#B91C1C"></rect>
+              <text x="129" y="210" font-family="Inter, sans-serif" font-size="11" fill="#475569" text-anchor="middle">Week 1</text>
+
+              <rect x="220" y="62" width="48" height="128" rx="4" fill="#2563EB"></rect>
+              <rect x="274" y="174" width="24" height="16" rx="3" fill="#B91C1C"></rect>
+              <text x="259" y="210" font-family="Inter, sans-serif" font-size="11" fill="#475569" text-anchor="middle">Week 2</text>
+
+              <rect x="350" y="50" width="48" height="140" rx="4" fill="#2563EB"></rect>
+              <rect x="404" y="176" width="24" height="14" rx="3" fill="#B91C1C"></rect>
+              <text x="389" y="210" font-family="Inter, sans-serif" font-size="11" fill="#475569" text-anchor="middle">Week 3</text>
+
+              <rect x="480" y="38" width="48" height="152" rx="4" fill="#2563EB"></rect>
+              <rect x="534" y="178" width="24" height="12" rx="3" fill="#B91C1C"></rect>
+              <text x="519" y="210" font-family="Inter, sans-serif" font-size="11" fill="#475569" text-anchor="middle">Week 4</text>
+            </svg>
+          </div>
+
+          <div class="flex items-center gap-5 pt-2 border-t border-outline-variant text-label-sm font-label">
+            <span class="inline-flex items-center gap-2 text-on-surface">
+              <span class="w-3 h-3 rounded-sm bg-secondary"></span>
+              Delivered Parcels
+            </span>
+            <span class="inline-flex items-center gap-2 text-on-surface">
+              <span class="w-3 h-3 rounded-sm bg-error"></span>
+              Failed / RTO
+            </span>
+          </div>
+        </article>
+
+        <!-- Original vs Optimized Route Metrics -->
+        <article class="lg:col-span-5 bg-surface border border-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col gap-4">
+          <header class="flex items-center justify-between">
+            <div>
+              <h2 class="font-headline text-headline-md text-on-surface">Original vs Optimized Routes</h2>
+              <p class="font-body text-body-sm text-on-surface-variant">OR-Tools efficiency gains today</p>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">-14.2% km</span>
+          </header>
+
+          <div class="divide-y divide-outline-variant border border-outline-variant rounded-md">
+            <div class="p-3.5 flex items-center justify-between">
+              <div>
+                <p class="font-label text-label-sm text-on-surface">Daily Route Distance</p>
+                <p class="font-body text-body-sm text-on-surface-variant">Original: 488.0 km</p>
+              </div>
+              <div class="text-right">
+                <p class="font-headline text-title-sm text-primary tabular-nums">418.6 km</p>
+                <span class="font-label text-label-sm text-success">-69.4 km saved</span>
+              </div>
+            </div>
+
+            <div class="p-3.5 flex items-center justify-between">
+              <div>
+                <p class="font-label text-label-sm text-on-surface">Avg Delivery Duration</p>
+                <p class="font-body text-body-sm text-on-surface-variant">Original: 36.2 mins</p>
+              </div>
+              <div class="text-right">
+                <p class="font-headline text-title-sm text-primary tabular-nums">28.4 mins</p>
+                <span class="font-label text-label-sm text-success">-21.5% faster</span>
+              </div>
+            </div>
+
+            <div class="p-3.5 flex items-center justify-between">
+              <div>
+                <p class="font-label text-label-sm text-on-surface">SLA Adherence Rate</p>
+                <p class="font-body text-body-sm text-on-surface-variant">Original: 84.1%</p>
+              </div>
+              <div class="text-right">
+                <p class="font-headline text-title-sm text-primary tabular-nums">95.7%</p>
+                <span class="font-label text-label-sm text-success">+11.6% lift</span>
+              </div>
+            </div>
+
+            <div class="p-3.5 flex items-center justify-between">
+              <div>
+                <p class="font-label text-label-sm text-on-surface">Est. Fuel Cost Saved</p>
+                <p class="font-body text-body-sm text-on-surface-variant">Across 24 active vehicles</p>
+              </div>
+              <div class="text-right">
+                <p class="font-headline text-title-sm text-primary tabular-nums">₹4,120</p>
+                <span class="font-label text-label-sm text-on-surface-variant">This week</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </section>
+
+      <!-- Bottom Grid: Rider Workload Comparison (6 cols) + Route Performance Comparison (6 cols) -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+
+        <!-- Rider Workload Comparison -->
+        <article class="lg:col-span-6 bg-surface border border-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col gap-4">
+          <header>
+            <h2 class="font-headline text-headline-md text-on-surface">Rider Workload Comparison</h2>
+            <p class="font-body text-body-sm text-on-surface-variant">Weekly parcel volume and on-time completion by rider</p>
+          </header>
+
+          <div class="flex flex-col gap-3.5">
+            <div class="flex flex-col gap-1">
+              <div class="flex items-center justify-between text-body-sm">
+                <span class="font-label text-on-surface">Vikram Singh (MP Nagar)</span>
+                <span class="font-body text-on-surface-variant tabular-nums">242 parcels • 97.1% on-time</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-surface-container overflow-hidden">
+                <div class="h-full bg-secondary rounded-full" style="width: 92%;"></div>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-1">
+              <div class="flex items-center justify-between text-body-sm">
+                <span class="font-label text-on-surface">Amit Verma (Arera Colony)</span>
+                <span class="font-body text-on-surface-variant tabular-nums">218 parcels • 98.2% on-time</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-surface-container overflow-hidden">
+                <div class="h-full bg-success rounded-full" style="width: 84%;"></div>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-1">
+              <div class="flex items-center justify-between text-body-sm">
+                <span class="font-label text-on-surface">Rohit Sharma (Kolar Road)</span>
+                <span class="font-body text-on-surface-variant tabular-nums">256 parcels • 91.4% on-time</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-surface-container overflow-hidden">
+                <div class="h-full bg-warning rounded-full" style="width: 96%;"></div>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-1">
+              <div class="flex items-center justify-between text-body-sm">
+                <span class="font-label text-on-surface">Suresh Meena (Govindpura)</span>
+                <span class="font-body text-on-surface-variant tabular-nums">184 parcels • 94.0% on-time</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-surface-container overflow-hidden">
+                <div class="h-full bg-secondary rounded-full" style="width: 72%;"></div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Route Performance Comparison Table -->
+        <article class="lg:col-span-6 bg-surface border border-outline-variant rounded-md shadow-sm overflow-hidden flex flex-col">
+          <header class="px-gutter-md py-3.5 border-b border-outline-variant">
+            <h2 class="font-headline text-headline-md text-on-surface">Route Performance by Bhopal Zone</h2>
+            <p class="font-body text-body-sm text-on-surface-variant">Distance reduction and delivery success across corridors</p>
+          </header>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-container-low border-b border-outline-variant">
+                <tr>
+                  <th scope="col" class="px-4 py-2.5 font-label text-label-sm text-on-surface-variant">Bhopal Corridor</th>
+                  <th scope="col" class="px-4 py-2.5 font-label text-label-sm text-on-surface-variant">Original</th>
+                  <th scope="col" class="px-4 py-2.5 font-label text-label-sm text-on-surface-variant">Optimized</th>
+                  <th scope="col" class="px-4 py-2.5 font-label text-label-sm text-on-surface-variant text-right">Success</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-variant">
+                <tr>
+                  <td class="px-4 py-3 font-body text-body-sm text-on-surface font-medium">MP Nagar &amp; Habibganj</td>
+                  <td class="px-4 py-3 font-body text-body-sm text-on-surface-variant tabular-nums">92.4 km</td>
+                  <td class="px-4 py-3 font-label text-label-sm text-primary tabular-nums">78.1 km</td>
+                  <td class="px-4 py-3 text-right font-label text-label-sm text-success tabular-nums">97.4%</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-body text-body-sm text-on-surface font-medium">Arera Colony &amp; Shahpura</td>
+                  <td class="px-4 py-3 font-body text-body-sm text-on-surface-variant tabular-nums">108.0 km</td>
+                  <td class="px-4 py-3 font-label text-label-sm text-primary tabular-nums">91.5 km</td>
+                  <td class="px-4 py-3 text-right font-label text-label-sm text-success tabular-nums">96.8%</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-body text-body-sm text-on-surface font-medium">Kolar Road</td>
+                  <td class="px-4 py-3 font-body text-body-sm text-on-surface-variant tabular-nums">134.2 km</td>
+                  <td class="px-4 py-3 font-label text-label-sm text-primary tabular-nums">115.6 km</td>
+                  <td class="px-4 py-3 text-right font-label text-label-sm text-warning tabular-nums">92.1%</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-body text-body-sm text-on-surface font-medium">Bairagarh &amp; TT Nagar</td>
+                  <td class="px-4 py-3 font-body text-body-sm text-on-surface-variant tabular-nums">153.4 km</td>
+                  <td class="px-4 py-3 font-label text-label-sm text-primary tabular-nums">133.4 km</td>
+                  <td class="px-4 py-3 text-right font-label text-label-sm text-success tabular-nums">95.2%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+      </section>
+
+    </main>
+
+    <!-- Export Reports Modal -->
+    <div id="export-modal" class="hidden fixed inset-0 z-40 bg-on-surface/30 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="export-title">
+      <div class="w-full max-w-md bg-surface border border-outline-variant rounded-md shadow-md p-gutter-lg flex flex-col gap-4">
+        <header class="flex items-center justify-between pb-3 border-b border-outline-variant">
+          <h2 id="export-title" class="font-headline text-headline-md text-on-surface">Export Logistics Report</h2>
+          <button type="button" data-close-export aria-label="Close export modal" class="w-8 h-8 rounded border border-outline-variant flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </header>
+        <div class="flex flex-col gap-3">
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-sm text-on-surface">Report Scope</span>
+            <select class="rounded border border-outline-variant bg-surface-container-low px-3 py-2 text-body-md focus:border-secondary focus-visible:ring-2 focus-visible:ring-secondary focus:outline-none">
+              <option>Full Delivery &amp; Route Summary (Bhopal)</option>
+              <option>Rider Workload &amp; SLA Report</option>
+              <option>Failed / RTO Audit Log</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-sm text-on-surface">Format</span>
+            <select class="rounded border border-outline-variant bg-surface-container-low px-3 py-2 text-body-md focus:border-secondary focus-visible:ring-2 focus-visible:ring-secondary focus:outline-none">
+              <option>CSV (.csv)</option>
+              <option>Excel (.xlsx)</option>
+              <option>PDF Summary (.pdf)</option>
+            </select>
+          </label>
+        </div>
+        <footer class="flex items-center justify-end gap-3 pt-3 border-t border-outline-variant">
+          <button type="button" data-close-export class="px-4 py-2 rounded border border-outline-variant bg-surface text-on-surface font-label text-label-lg hover:bg-surface-container-low">
+            Cancel
+          </button>
+          <button type="button" data-close-export class="px-4 py-2 rounded bg-secondary text-on-secondary hover:bg-primary font-label text-label-lg">
+            Generate Report
+          </button>
+        </footer>
+      </div>
+    </div>
+
+  </div>
+
+
+  <script src="../frontend-integration/page-demo.js"></script>
+</body></html>

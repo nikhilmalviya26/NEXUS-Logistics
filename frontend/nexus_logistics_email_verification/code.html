@@ -1,0 +1,161 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verify Email — NEXUS Logistics</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1E3A8A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EFF4FF',
+        'on-primary-container': '#1E3A8A',
+        'secondary': '#2563EB',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#DBEAFE',
+        'on-secondary-container': '#1E40AF',
+        'background': '#FFFFFF',
+        'on-background': '#0F172A',
+        'surface': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F8FAFC',
+        'surface-container': '#F1F5F9',
+        'surface-container-high': '#E2E8F0',
+        'on-surface': '#0F172A',
+        'on-surface-variant': '#475569',
+        'outline': '#64748B',
+        'outline-variant': '#E2E8F0',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#166534',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#92400E',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#991B1B',
+        'info': '#1D4ED8',
+        'on-info': '#FFFFFF',
+        'info-container': '#DBEAFE',
+        'on-info-container': '#1E40AF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => window.lucide && lucide.createIcons());</script>
+</head>
+<body class="bg-surface-container-low text-on-surface font-body min-h-screen">
+  <div class="min-h-screen flex flex-col items-center justify-center px-gutter-md py-gutter-xl">
+
+    <!-- Brand -->
+    <div class="flex items-center gap-3 mb-gutter-lg">
+      <div class="w-10 h-10 rounded bg-primary text-on-primary flex items-center justify-center">
+        <i data-lucide="truck" class="w-5 h-5"></i>
+      </div>
+      <div class="flex flex-col">
+        <span class="font-headline text-headline-md text-primary tracking-tight leading-none">NEXUS</span>
+        <span class="font-label text-label-sm text-on-surface-variant leading-tight">Logistics</span>
+      </div>
+    </div>
+
+    <main class="w-full max-w-md bg-surface border border-outline-variant rounded-md shadow-sm p-gutter-lg flex flex-col gap-5">
+      <header>
+        <h1 class="font-headline text-headline-lg text-on-surface">Verify your email</h1>
+        <p class="font-body text-body-sm text-on-surface-variant mt-1">Enter the 6-digit code sent to <strong id="verify-email-label" class="text-on-surface">your email</strong>. It expires in 10 minutes.</p>
+      </header>
+
+      <form class="flex flex-col gap-4" novalidate>
+        <div id="nexus-auth-message" role="status" style="display:none"></div>
+        <div id="verify-email-wrap" style="display:none">
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-sm text-on-surface">Email you registered with</span>
+            <input id="verify-email-input" type="email" placeholder="ops@bhopalswift.in" class="w-full rounded border border-outline-variant bg-surface-container-low px-3 py-2 text-body-md text-on-surface placeholder:text-outline focus:border-secondary focus-visible:ring-2 focus-visible:ring-secondary focus:outline-none">
+          </label>
+        </div>
+        <div class="flex items-center justify-between gap-2" role="group" aria-label="Verification code">
+          <input data-otp-input type="text" maxlength="1" aria-label="Digit 1" class="w-11 h-12 text-center rounded border border-outline-variant bg-surface-container-low font-mono text-headline-md text-on-surface focus:border-secondary focus-visible:ring-2 focus-visible:ring-secondary focus:outline-none">
+          <input data-otp-input type="text" maxlength="1" aria-label="Digit 2" class="w-11 h-12 text-center rounded border border-outline-variant bg-surface-container-low font-mono text-headline-md text-on-surface focus:border-secondary focus-visible:ring-2 focus-visible:ring-secondary focus:outline-none">
+          <input data-otp-input type="text" maxlength="1" aria-label="Digit 3" class="w-11 h-12 text-center rounded border border-outline-variant bg-surface-container-low font-mono text-headline-md text-on-surface focus:border-secondary focus-visible:ring-2 focus-visible:ring-secondary focus:outline-none">
+          <input data-otp-input type="text" maxlength="1" aria-label="Digit 4" class="w-11 h-12 text-center rounded border border-outline-variant bg-surface-container-low font-mono text-headline-md text-on-surface focus:border-secondary focus-visible:ring-2 focus-visible:ring-secondary focus:outline-none">
+          <input data-otp-input type="text" maxlength="1" aria-label="Digit 5" class="w-11 h-12 text-center rounded border border-outline-variant bg-surface-container-low font-mono text-headline-md text-on-surface focus:border-secondary focus-visible:ring-2 focus-visible:ring-secondary focus:outline-none">
+          <input data-otp-input type="text" maxlength="1" aria-label="Digit 6" class="w-11 h-12 text-center rounded border border-outline-variant bg-surface-container-low font-mono text-headline-md text-on-surface focus:border-secondary focus-visible:ring-2 focus-visible:ring-secondary focus:outline-none">
+        </div>
+        <!-- Development only: shown when the backend returns the OTP (ENVIRONMENT=development, no email provider yet). -->
+        <div id="dev-otp-box" class="p-3 rounded bg-info-container text-on-info-container border border-outline-variant font-body text-body-sm flex flex-col gap-2" style="display:none">
+          <span class="font-label text-label-sm">Development mode — no email is sent. Your code is
+            <span id="dev-otp-code" class="font-mono text-mono-sm"></span></span>
+          <button id="dev-otp-fill" type="button" class="self-start px-3 py-1 rounded bg-surface text-on-surface border border-outline-variant hover:bg-surface-container font-label text-label-sm">Autofill code</button>
+        </div>
+        <button type="submit" class="w-full py-2.5 px-4 rounded bg-secondary text-on-secondary hover:bg-primary font-label text-label-lg transition-colors duration-state-change disabled:cursor-not-allowed">Verify Email</button>
+      </form>
+      <div class="flex items-center justify-between">
+        <button id="resend-code-btn" type="button" class="font-label text-label-sm text-secondary hover:underline disabled:text-outline disabled:no-underline">Resend code</button>
+        <a href="../nexus_logistics_login/code.html" class="font-label text-label-sm text-secondary hover:underline">Back to login</a>
+      </div>
+    </main>
+
+    <p class="font-body text-label-sm text-on-surface-variant mt-gutter-lg">Last-mile courier operations • Bhopal</p>
+  </div>
+
+  <script src="../frontend-integration/api-client.js"></script>
+  <script src="../frontend-integration/auth.js"></script>
+</body></html>
